@@ -14,7 +14,7 @@
 
 - Every cited file is inside the evidence directory, so the ZIP rebuilds without the author's machine.
 - Sanitized copies use placeholders listed in `OMISSIONS.md`; the companion states that hashes cover published copies.
-- Search the tree and the ZIP for personal paths, account names, email addresses and credentials, and fix every hit before committing.
+- Search the tree and the ZIP for personal filesystem paths, credentials and sensitive private content; remove or sanitize those findings before committing. Preserve public source attribution and repository URLs.
 - Commit the generated `report/dist/` with its inputs so the published report matches its source.
 
 ## Rebuild
