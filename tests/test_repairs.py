@@ -109,7 +109,7 @@ class ReportTests(unittest.TestCase):
             sources = {'s': {'path': 'evidence/source file.md', 'title': 'Source',
                              'type': 'record', 'supports': 'Observation'}}
             result = {'attempts': []}
-            for out in (root / 'report' / 'dist', base / 'external output'):
+            for out in (root / 'report' / 'dist', base / 'external output', root, base):
                 with self.subTest(out=out.name):
                     out.mkdir(parents=True, exist_ok=True)
                     (out / 'trial.pdf').write_bytes(b'CURRENT PDF')

@@ -202,10 +202,12 @@ def package(root, out, name, archive_companion):
     """Deterministic ZIP: records, evidence, report inputs and outputs, and the build source."""
     rel_root = root.relative_to(REPO) if root.is_relative_to(REPO) else Path(root.name)
     files = {}
+    outputs = [out / f"{name}.pdf", out / "evidence-companion.md", *sorted((out / "data").glob("*"))]
     for path in sorted(root.rglob("*")):
         if (path.is_file() and not path.name.endswith(".zip") and "__pycache__" not in path.parts
                 and not path.is_relative_to(root / "report" / "dist")
-                and not path.is_relative_to(out)):
+                and path not in outputs
+                and not (out != root and out.is_relative_to(root) and path.is_relative_to(out))):
             files[rel_root / path.relative_to(root)] = path
     for owner in ("tools/metrics", "tools/report", "tools/evidence", "templates/report", "docs"):
         for path in sorted((REPO / owner).rglob("*")):
@@ -214,7 +216,7 @@ def package(root, out, name, archive_companion):
     for path in [REPO / "requirements.txt", REPO / "LICENSE"]:
         files[path.relative_to(REPO)] = path
     dist = rel_root / "report" / "dist"
-    for path in [out / f"{name}.pdf", out / "evidence-companion.md", *sorted((out / "data").glob("*"))]:
+    for path in outputs:
         if path.is_file():
             files[dist / path.relative_to(out)] = path
     top = f"{name}"
