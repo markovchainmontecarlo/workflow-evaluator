@@ -19,10 +19,12 @@ import csv
 import hashlib
 import io
 import json
+import os
 import re
 import sys
 import zipfile
 from pathlib import Path
+from urllib.parse import quote
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "tools" / "metrics"))
@@ -106,11 +108,11 @@ def excerpt(path, lines):
     return "\n".join(text)
 
 
-def companion(root, content, sources, order, result):
+def companion(root, content, sources, order, result, output_dir):
     out = [f"# Evidence companion: {content['title']}", "",
-           "Each entry corresponds to a numbered citation in the report. Paths are relative to the experiment",
-           "directory inside the archive. SHA-256 values hash the published (sanitized) copy; see `OMISSIONS.md`",
-           "for material that was not published.", ""]
+           "Each entry corresponds to a numbered citation in the report. File links resolve from this companion;",
+           "displayed paths are relative to the experiment directory. SHA-256 values hash the published",
+           "(sanitized) copy. See the experiment’s `OMISSIONS.md` for unpublished material.", ""]
     hashes = {}
     for n, sid in enumerate(order, 1):
         src = sources[sid]
@@ -119,7 +121,7 @@ def companion(root, content, sources, order, result):
         hashes[sid] = digest
         out += [f"## [{n}] {src['title']}", "",
                 f"- Type: {src['type']}", f"- Date: {src.get('date', DASH)}",
-                f"- Supports: {src['supports']}", f"- File: [`{src['path']}`]({src['path']})"
+                f"- Supports: {src['supports']}", f"- File: [`{src['path']}`]({quote(Path(os.path.relpath(path, output_dir)).as_posix())})"
                 + (f", lines {src['lines']}" if src.get("lines") else ""),
                 f"- SHA-256: `{digest}`", "", "```text", excerpt(path, src.get("lines")), "```", ""]
     out += ["## Missing values", "", "| Attempt | Field | Kind | Reason |", "| --- | --- | --- | --- |"]
@@ -185,26 +187,36 @@ def render(root, out):
                                           f"<font color='#5B6873'>Evidence companion entry {n}; {escape(src['type'])}, {escape(src.get('date', ''))}.</font>")
     report.write()
 
-    text, hashes = companion(root, content, sources, cite.order, result)
+    text, hashes = companion(root, content, sources, cite.order, result, out)
     (out / "evidence-companion.md").write_text(text, encoding="utf-8")
     calculate.write(result, out / "data")
     (out / "data" / "sources.json").write_text(json.dumps(
         [{"number": n, "id": sid, **sources[sid], "sha256": hashes[sid]} for n, sid in enumerate(cite.order, 1)],
         indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    package(root, out, name)
+    archive_text, _ = companion(root, content, sources, cite.order, result, root / "report" / "dist")
+    package(root, out, name, archive_text)
     return pdf
 
 
-def package(root, out, name):
+def package(root, out, name, archive_companion):
     """Deterministic ZIP: records, evidence, report inputs and outputs, and the build source."""
-    rel_root = root.relative_to(REPO)
-    files = []
+    rel_root = root.relative_to(REPO) if root.is_relative_to(REPO) else Path(root.name)
+    files = {}
     for path in sorted(root.rglob("*")):
-        if path.is_file() and not path.name.endswith(".zip") and "__pycache__" not in path.parts:
-            files.append(path)
+        if (path.is_file() and not path.name.endswith(".zip") and "__pycache__" not in path.parts
+                and not path.is_relative_to(root / "report" / "dist")
+                and not path.is_relative_to(out)):
+            files[rel_root / path.relative_to(root)] = path
     for owner in ("tools/metrics", "tools/report", "tools/evidence", "templates/report", "docs"):
-        files += sorted(p for p in (REPO / owner).rglob("*") if p.is_file() and "__pycache__" not in p.parts)
-    files += [REPO / "requirements.txt", REPO / "LICENSE"]
+        for path in sorted((REPO / owner).rglob("*")):
+            if path.is_file() and "__pycache__" not in path.parts:
+                files[path.relative_to(REPO)] = path
+    for path in [REPO / "requirements.txt", REPO / "LICENSE"]:
+        files[path.relative_to(REPO)] = path
+    dist = rel_root / "report" / "dist"
+    for path in [out / f"{name}.pdf", out / "evidence-companion.md", *sorted((out / "data").glob("*"))]:
+        if path.is_file():
+            files[dist / path.relative_to(out)] = path
     top = f"{name}"
     readme = (f"# {name}\n\nExecutive report, evidence companion, structured data and build source.\n\n"
               f"- Report: `{rel_root}/report/dist/{name}.pdf`\n"
@@ -221,8 +233,9 @@ def package(root, out, name):
             info.external_attr = 0o644 << 16
             zf.writestr(info, data)
         add("README.md", readme.encode())
-        for path in sorted(set(files)):
-            add(str(path.relative_to(REPO)), path.read_bytes())
+        for archive_path, path in sorted(files.items()):
+            data = archive_companion.encode("utf-8") if archive_path == dist / "evidence-companion.md" else path.read_bytes()
+            add(archive_path.as_posix(), data)
     return zip_path
 
 

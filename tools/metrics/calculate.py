@@ -80,6 +80,8 @@ def approval_accuracy(native, acceptance):
     claimed = native.get("claimsComplete")
     if claimed is None:
         return missing("unavailable", "No native completion claim recorded.")
+    if is_missing(acceptance) and acceptance["missing"] != "no-candidate":
+        return acceptance
     complete = not is_missing(acceptance) and acceptance["passed"] == acceptance["total"]
     if claimed == complete:
         return "accurate"

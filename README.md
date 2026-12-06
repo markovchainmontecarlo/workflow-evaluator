@@ -4,7 +4,7 @@ Reproducible comparisons of software-delivery workflows: structured evidence rec
 
 The repository separates reusable tools from experiment-specific material. The tools read retained records, calculate measurements and render reports; they never run contestants. Native systems (Goal Loop, Gas City, Temporal, provider CLIs) own execution.
 
-**Status:** the evaluator, scoring harness and setup instructions are untested and unvalidated. The historical Room Booking campaign is imported from retained records; no new campaign, scoring or control run has been performed with this repository.
+**Status:** focused offline regression tests cover session accounting, missing acceptance and report packaging. The Application Foundation scoring harness and native setup instructions remain untested and unvalidated. The historical Room Booking campaign is imported from retained records; no new campaign, scoring or control run has been performed with this repository.
 
 ## Layout
 
@@ -40,6 +40,10 @@ python3 -m venv .venv
 ```
 
 The [Room Booking experiment](experiments/room-booking/README.md) documents setup, launch, inspection, cancellation and cleanup for each candidate workflow.
+
+## Contributor checks
+
+After installing the requirements, run `python -m unittest discover -s tests -v`. These checks use synthetic records and temporary directories; they do not run AI providers or a Room Booking campaign.
 
 ## License
 

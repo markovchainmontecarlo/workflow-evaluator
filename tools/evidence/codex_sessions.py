@@ -2,7 +2,8 @@
 
 Selects rollout files under --sessions-dir whose first-line session_meta payload.cwd
 starts with one of --cwd-prefix and whose start timestamp lies in [--start, --end].
-For each selected session it records the last cumulative token_count once.
+For each selected native session it records the latest cumulative token_count at or
+before --end once, combining continuation files by session identity.
 File and working-directory names are written relative to the supplied roots, so the
 ledger carries no absolute paths.
 
@@ -13,6 +14,7 @@ import argparse
 import json
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 
 COUNTERS = {
@@ -25,12 +27,13 @@ COUNTERS = {
 
 
 def _instant(ts):
-    """Normalize an ISO-8601 UTC timestamp to second precision for comparison."""
-    return ts[:19] + "Z" if ts else ""
+    """Parse an ISO-8601 timestamp without discarding its fractional precision."""
+    return datetime.fromisoformat(ts.replace("Z", "+00:00"))
 
 
 def read_session(path, prefixes, start, end, role_pattern):
     """Return one ledger row for a rollout file, or None when it is outside the selection."""
+    usage_at = None
     with path.open(encoding="utf-8") as fh:
         try:
             meta = json.loads(fh.readline())
@@ -51,11 +54,16 @@ def read_session(path, prefixes, start, end, role_pattern):
                 event = json.loads(line)
             except json.JSONDecodeError:
                 continue
-            last = event.get("timestamp") or last
+            timestamp = event.get("timestamp")
+            if timestamp and _instant(timestamp) > end:
+                continue
+            last = timestamp or last
             body = event.get("payload") or {}
             info = body.get("info") or {}
             if event.get("type") == "event_msg" and body.get("type") == "token_count" and info.get("total_token_usage"):
-                usage = info["total_token_usage"]
+                if usage_at is None or _instant(last) >= _instant(usage_at):
+                    usage = info["total_token_usage"]
+                    usage_at = last
             if role_pattern and not role and i < 40 and event.get("type") == "response_item":
                 for part in body.get("content") or []:
                     found = role_pattern.search(part.get("text") or "")
@@ -64,7 +72,8 @@ def read_session(path, prefixes, start, end, role_pattern):
                         break
     row = {
         "session": payload.get("id") or path.stem,
-        "file": path.name,
+        "files": [str(path)],
+        "_usageAt": usage_at,
         "cwd": cwd[len(prefix):].lstrip("/") or ".",
         "start": began,
         "end": last,
@@ -77,12 +86,28 @@ def read_session(path, prefixes, start, end, role_pattern):
 
 def collect(sessions_dir, prefixes, start, end, role_regex=None):
     pattern = re.compile(role_regex) if role_regex else None
-    rows = []
+    sessions = {}
     for path in sorted(Path(sessions_dir).rglob("*.jsonl")):
         row = read_session(path, prefixes, _instant(start), _instant(end), pattern)
         if row:
-            rows.append(row)
-    rows.sort(key=lambda r: r["start"])
+            row["files"] = [str(path.relative_to(sessions_dir))]
+            previous = sessions.get(row["session"])
+            if previous is None:
+                sessions[row["session"]] = row
+                continue
+            files = sorted(set(previous["files"] + row["files"]))
+            began = min(previous["start"], row["start"], key=_instant)
+            ended = max(previous["end"], row["end"], key=_instant)
+            role = previous["role"] or row["role"]
+            # Counters may be corrected downward; select by observation time, not magnitude.
+            if row["_usageAt"] and (not previous["_usageAt"] or
+                                      _instant(row["_usageAt"]) > _instant(previous["_usageAt"])):
+                previous = row
+                sessions[row["session"]] = previous
+            previous.update(files=files, start=began, end=ended, role=role)
+    rows = sorted(sessions.values(), key=lambda r: _instant(r["start"]))
+    for row in rows:
+        del row["_usageAt"]
     totals = {key: sum(r[key] or 0 for r in rows) for key in COUNTERS}
     totals["sessions"] = len(rows)
     totals["sessionsWithoutUsage"] = sum(1 for r in rows if r["input"] is None)
@@ -91,7 +116,7 @@ def collect(sessions_dir, prefixes, start, end, role_regex=None):
             "cwdPrefixes": [Path(p).name for p in prefixes],
             "start": start,
             "end": end,
-            "rule": "last cumulative token_count per session, counted once",
+            "rule": "latest cumulative token_count at or before end per native session identity, counted once across continuation files; sessions selected by start",
         },
         "sessions": rows,
         "totals": totals,

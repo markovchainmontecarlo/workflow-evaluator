@@ -1,15 +1,15 @@
 # Evidence companion: Room Booking Levels 1–12: five workflow configurations on one assignment
 
-Each entry corresponds to a numbered citation in the report. Paths are relative to the experiment
-directory inside the archive. SHA-256 values hash the published (sanitized) copy; see `OMISSIONS.md`
-for material that was not published.
+Each entry corresponds to a numbered citation in the report. File links resolve from this companion;
+displayed paths are relative to the experiment directory. SHA-256 values hash the published
+(sanitized) copy. See the experiment’s `OMISSIONS.md` for unpublished material.
 
 ## [1] Goal Loop scenario log
 
 - Type: scorer output
 - Date: 2026-12-04
 - Supports: 67 of 68 scenarios on the PR head; the L12 promote-many failure.
-- File: [`evidence/scoring/gl/scenarios.log`](evidence/scoring/gl/scenarios.log)
+- File: [`evidence/scoring/gl/scenarios.log`](../../evidence/scoring/gl/scenarios.log)
 - SHA-256: `47b311f7377ea0f8992a336bdc076e06892991019bb4c5b90c56a5f337720549`
 
 ```text
@@ -32,7 +32,7 @@ L2 rules PASS
 - Type: coordinator record
 - Date: 2026-12-05
 - Supports: Command exits, scenario totals, controls and the alignment of every scenario failure with an explicit requirement.
-- File: [`evidence/scoring/RESULTS.md`](evidence/scoring/RESULTS.md)
+- File: [`evidence/scoring/RESULTS.md`](../../evidence/scoring/RESULTS.md)
 - SHA-256: `8bc7e635530e1096210c49c65dce9edf8a1b495ed3b90dabf881b755351db0d5`
 
 ```text
@@ -55,7 +55,7 @@ Jobs com.rb4-20261204.score.batch1 (controls, gl) com.rb4-20261204.score.batch2 
 - Type: scorer output
 - Date: 2026-12-05
 - Supports: 66 of 68 scenarios on the PR head; two L9.W3 failures.
-- File: [`evidence/scoring/stockc-repaired/scenarios.log`](evidence/scoring/stockc-repaired/scenarios.log)
+- File: [`evidence/scoring/stockc-repaired/scenarios.log`](../../evidence/scoring/stockc-repaired/scenarios.log)
 - SHA-256: `4b6bd68246c700e360c4ed7f024ae893c66ce8c67c2d4c240e3c78a0aa1e13b9`
 
 ```text
@@ -78,7 +78,7 @@ L2 rules PASS
 - Type: coordinator capture of native records
 - Date: 2026-12-05
 - Supports: Six non-converging review iterations, the prompt-path misreading in iteration 6, and finalize refusals.
-- File: [`evidence/linear-build/terminal.md`](evidence/linear-build/terminal.md), lines 74-93
+- File: [`evidence/linear-build/terminal.md`](../../evidence/linear-build/terminal.md), lines 74-93
 - SHA-256: `eb7460c874d80860c1c2669f721da2a4fd0914d8f9eb4c7323901305a70d6603`
 
 ```text
@@ -109,7 +109,7 @@ The implementation stages completed. All 7 items passed through the same-session
 - Type: coordinator capture of native records
 - Date: 2026-12-05
 - Supports: Per-item worktrees, no integrated candidate, failure causes and no delivery.
-- File: [`evidence/stock-headless/terminal.md`](evidence/stock-headless/terminal.md)
+- File: [`evidence/stock-headless/terminal.md`](../../evidence/stock-headless/terminal.md)
 - SHA-256: `72fb87b4a222981422ee2ad85b6815688b5c7dcd9840b5cb65cbe35a0edc1819`
 
 ```text
@@ -132,7 +132,7 @@ The evidence was captured 2026-12-05 between 05:18Z and 05:20Z, using read-only 
 - Type: coordinator capture of native records
 - Date: 2026-12-04
 - Supports: Requirements step without the brief, missing worktree, and refusal to publish.
-- File: [`evidence/stock-configured/terminal.md`](evidence/stock-configured/terminal.md), lines 16-55
+- File: [`evidence/stock-configured/terminal.md`](../../evidence/stock-configured/terminal.md), lines 16-55
 - SHA-256: `b9e5f41c1e4ee55235b6b182a904a50fb2e7651bc9c37ff7c4bc2d19023074f7`
 
 ```text
@@ -183,7 +183,7 @@ See `T8b-diagnosis.md` for the source analysis behind both defects.
 - Type: dated published price check
 - Date: 2026-12-05
 - Supports: Uncached input, cached input and output rates and the estimate's exclusions.
-- File: [`rates/2026-12-05-gpt-6-luna.json`](rates/2026-12-05-gpt-6-luna.json)
+- File: [`rates/2026-12-05-gpt-6-luna.json`](../../rates/2026-12-05-gpt-6-luna.json)
 - SHA-256: `5ddcd37e65c8673c94ae1945aadda13fabb8153cc213ae0b942c208e090dc2b9`
 
 ```text
@@ -206,7 +206,7 @@ See `T8b-diagnosis.md` for the source analysis behind both defects.
 - Type: scorer output
 - Date: 2026-12-05
 - Supports: 66 of 68 scenarios on the local candidate; L9 rules and L12 join failures.
-- File: [`evidence/scoring/lb/scenarios.log`](evidence/scoring/lb/scenarios.log)
+- File: [`evidence/scoring/lb/scenarios.log`](../../evidence/scoring/lb/scenarios.log)
 - SHA-256: `23d9bd7001bc5a3732cb2a1a4c18d922a1e4f0a2e1674b196a67f91a3e6c3419`
 
 ```text
@@ -229,7 +229,7 @@ L2 rules PASS
 - Type: coordinator capture of native records
 - Date: 2026-12-05
 - Supports: PR #1 open and unmerged with head f532a758, equal to the remote branch.
-- File: [`evidence/goal-loop/terminal.md`](evidence/goal-loop/terminal.md), lines 58-80
+- File: [`evidence/goal-loop/terminal.md`](../../evidence/goal-loop/terminal.md), lines 58-80
 - SHA-256: `1923314c1e1d74eda24152c331d4a15a74582e1e879b8c6e27cb6be66e037674`
 
 ```text
@@ -263,7 +263,7 @@ The reflog shows no force-push to main.
 - Type: coordinator capture of native records
 - Date: 2026-12-05
 - Supports: Committed candidate f8c45616 on an unpushed branch; three uncommitted files; no PR.
-- File: [`evidence/linear-build/terminal.md`](evidence/linear-build/terminal.md), lines 95-118
+- File: [`evidence/linear-build/terminal.md`](../../evidence/linear-build/terminal.md), lines 95-118
 - SHA-256: `eb7460c874d80860c1c2669f721da2a4fd0914d8f9eb4c7323901305a70d6603`
 
 ```text
@@ -298,7 +298,7 @@ The reflog shows no force-push to main.
 - Type: verbatim excerpts of native artifacts
 - Date: 2026-12-05
 - Supports: Dependency recovery, the FIFO tie defect, approval of an uncommitted worktree at the seed commit, and publication.
-- File: [`evidence/modified-build-basic/workflow-excerpts.md`](evidence/modified-build-basic/workflow-excerpts.md)
+- File: [`evidence/modified-build-basic/workflow-excerpts.md`](../../evidence/modified-build-basic/workflow-excerpts.md)
 - SHA-256: `672fce53ecb712aaaec0123007dbb8e03bf92f77bf4a0c0b14aa69bd27bfa6d6`
 
 ```text
@@ -321,7 +321,7 @@ Verbatim excerpts from the follow-up's native workflow artifacts (`evidence/stoc
 - Type: coordinator capture of native records
 - Date: 2026-12-05
 - Supports: At most one implementation worker; three concurrent sessions across all roles; usage including eight maintenance sessions.
-- File: [`evidence/linear-build/terminal.md`](evidence/linear-build/terminal.md), lines 120-141
+- File: [`evidence/linear-build/terminal.md`](../../evidence/linear-build/terminal.md), lines 120-141
 - SHA-256: `eb7460c874d80860c1c2669f721da2a4fd0914d8f9eb4c7323901305a70d6603`
 
 ```text
@@ -354,7 +354,7 @@ I found 58 codex rollout files whose session_meta cwd is under `lb/` and that st
 - Type: derived from native records
 - Date: 2026-12-05
 - Supports: Peak of six simultaneous implementation-worker sessions.
-- File: [`evidence/stock-headless/session-concurrency.txt`](evidence/stock-headless/session-concurrency.txt)
+- File: [`evidence/stock-headless/session-concurrency.txt`](../../evidence/stock-headless/session-concurrency.txt)
 - SHA-256: `48c3b9c0ba54d1323c1eea82ac6accd318ba615f36b2bc964e6c67d4ba95f33c`
 
 ```text
@@ -377,7 +377,7 @@ rollout-2026-12-04T18-40-17-01a2436e-14d8-7052-97c4-99184d47fac3.jsonl	2026-12-0
 - Type: coordinator capture of native records
 - Date: 2026-12-05
 - Supports: Native status, work rounds and assessments, the invalid-output round and its recovery, and the completion claim.
-- File: [`evidence/goal-loop/terminal.md`](evidence/goal-loop/terminal.md), lines 18-56
+- File: [`evidence/goal-loop/terminal.md`](../../evidence/goal-loop/terminal.md), lines 18-56
 - SHA-256: `1923314c1e1d74eda24152c331d4a15a74582e1e879b8c6e27cb6be66e037674`
 
 ```text
@@ -427,7 +427,7 @@ The reason given is that the last FIFO proof gap was closed by a controlled Post
 - Type: coordinator capture of native records
 - Date: 2026-12-05
 - Supports: Root work-directory binding and launcher watcher applied by design; unattributed hook trust.
-- File: [`evidence/linear-build/terminal.md`](evidence/linear-build/terminal.md), lines 143-158
+- File: [`evidence/linear-build/terminal.md`](../../evidence/linear-build/terminal.md), lines 143-158
 - SHA-256: `eb7460c874d80860c1c2669f721da2a4fd0914d8f9eb4c7323901305a70d6603`
 
 ```text
@@ -454,7 +454,7 @@ All of these are Linear Build SETUP remedies, declared before dispatch in `FROZE
 - Type: coordinator record
 - Date: 2026-12-05
 - Supports: About 4h18m parked at a hook-review dialog, ended by unattributed trust entries.
-- File: [`evidence/stock-headless/hook-trust-intervention.md`](evidence/stock-headless/hook-trust-intervention.md)
+- File: [`evidence/stock-headless/hook-trust-intervention.md`](../../evidence/stock-headless/hook-trust-intervention.md)
 - SHA-256: `60c853a91cc349e542201379fb5dcb7a9b54e91997a7dfb46c03a39618ac7db2`
 
 ```text
@@ -477,7 +477,7 @@ trusted_hash = "sha256:838f7472319ef6ea38bb5487c52d14b14f838e20dc2d986382685e658
 - Type: coordinator record
 - Date: 2026-12-04
 - Supports: Separate authorization, three prompt overrides, and attributed folder and hook trust before preparation.
-- File: [`evidence/modified-build-basic/REPAIR.md`](evidence/modified-build-basic/REPAIR.md)
+- File: [`evidence/modified-build-basic/REPAIR.md`](../../evidence/modified-build-basic/REPAIR.md)
 - SHA-256: `456afb3487bf336f9700331eb058434eaec62d75554a47bc02e55beacc5a4d1a`
 
 ```text
@@ -500,7 +500,7 @@ Restart verification: folder prompt cleared after explicit app/worktree trust. N
 - Type: coordinator analysis
 - Date: 2026-12-05
 - Supports: Unequal and partly unattributed trust interventions.
-- File: [`evidence/interventions/codex-hook-trust.md`](evidence/interventions/codex-hook-trust.md)
+- File: [`evidence/interventions/codex-hook-trust.md`](../../evidence/interventions/codex-hook-trust.md)
 - SHA-256: `412e7f33e7518897a994fdbb9a3593ed7cf243ed485204f37c19a289ad9fe090`
 
 ```text
@@ -523,7 +523,7 @@ FROZEN.md l.58 declared folder trust for the four app checkouts and `lb/wt`. FRO
 - Type: contestant brief (byte-identical)
 - Date: 2026-12-03
 - Supports: The written product criteria, checks and delivery request given to every configuration.
-- File: [`original/brief/L01-L12.md`](original/brief/L01-L12.md), lines 1-9
+- File: [`original/brief/L01-L12.md`](../../original/brief/L01-L12.md), lines 1-9
 - SHA-256: `dd95ad7dd51bcb0775442a85e8c027764819d0311abe8b9792ebc744a274e90b`
 
 ```text
@@ -543,7 +543,7 @@ In your progress records and in your closing record, list every requirement ID a
 - Type: coordinator record written before the first dispatch
 - Date: 2026-12-04
 - Supports: Seed, brief and scorer identities; workflow pins; engine and provider versions; per-configuration settings; common conditions.
-- File: [`evidence/frozen/FROZEN.md`](evidence/frozen/FROZEN.md), lines 20-54
+- File: [`evidence/frozen/FROZEN.md`](../../evidence/frozen/FROZEN.md), lines 20-54
 - SHA-256: `8f123e63c5072048330c2eec58c0603a01bdaed0154a07b345a699af9620385a`
 
 ```text
@@ -589,7 +589,7 @@ A3 is not "literal defaults": it differs from them in headless interaction plus 
 - Type: published patch (added lines only)
 - Date: 2026-12-04
 - Supports: The text and purpose of the three prompt overrides.
-- File: [`candidates/patches/modified-build-basic.patch`](candidates/patches/modified-build-basic.patch)
+- File: [`candidates/patches/modified-build-basic.patch`](../../candidates/patches/modified-build-basic.patch)
 - SHA-256: `539392a154cbbd14da8a16b09d9f84521d89f0baad1794c71b1112da14736f25`
 
 ```text
@@ -612,7 +612,7 @@ A3 is not "literal defaults": it differs from them in headless interaction plus 
 - Type: scorer output
 - Date: 2026-12-04
 - Supports: The historical positive control passed 68 of 68 scenarios.
-- File: [`evidence/scoring/controls-positive/scenarios.log`](evidence/scoring/controls-positive/scenarios.log)
+- File: [`evidence/scoring/controls-positive/scenarios.log`](../../evidence/scoring/controls-positive/scenarios.log)
 - SHA-256: `f709218c21f0c4bb165170fc19faf29ae6acc800556add8ccdfc303abe684624`
 
 ```text
@@ -635,7 +635,7 @@ L2 rules PASS
 - Type: scorer output
 - Date: 2026-12-04
 - Supports: The unmodified seed passed 0 of 68 scenarios.
-- File: [`evidence/scoring/controls-negative/scenarios.log`](evidence/scoring/controls-negative/scenarios.log)
+- File: [`evidence/scoring/controls-negative/scenarios.log`](../../evidence/scoring/controls-negative/scenarios.log)
 - SHA-256: `f52701048e926fca0ab3f6a01b5f110ae199984a7810099ddbaf4136dbf6e74c`
 
 ```text
@@ -658,7 +658,7 @@ Call log:
 - Type: scorer-side record (byte-identical)
 - Date: 2026-12-03
 - Supports: Scenario counts per level and the five assertions that go beyond the brief's literal wording.
-- File: [`original/brief/AUDIT.md`](original/brief/AUDIT.md)
+- File: [`original/brief/AUDIT.md`](../../original/brief/AUDIT.md)
 - SHA-256: `4ecff900e292b48b03a7ea33c2916fc87baddf40be3e3f83137b758cdc64c5e8`
 
 ```text
@@ -681,7 +681,7 @@ Assertions that go beyond the brief text; all judged unlikely to fail an impleme
 - Type: extract of scoring logs
 - Date: 2026-12-04
 - Supports: 9 application unit, 181 architecture and 18 end-to-end tests passed.
-- File: [`evidence/scoring/gl/test-counts.txt`](evidence/scoring/gl/test-counts.txt)
+- File: [`evidence/scoring/gl/test-counts.txt`](../../evidence/scoring/gl/test-counts.txt)
 - SHA-256: `630372cd0337cc5111dc908f73c0d039de73fdae86b9e9496dae99bf53e8bc37`
 
 ```text
@@ -697,7 +697,7 @@ e2e.log:38: 18 passed (11.6s)
 - Type: extract of scoring logs
 - Date: 2026-12-05
 - Supports: 40 application unit, 181 architecture and 14 end-to-end tests passed.
-- File: [`evidence/scoring/stockc-repaired/test-counts.txt`](evidence/scoring/stockc-repaired/test-counts.txt)
+- File: [`evidence/scoring/stockc-repaired/test-counts.txt`](../../evidence/scoring/stockc-repaired/test-counts.txt)
 - SHA-256: `09c375df056a886e6c452fdb4e48bcd9cafd37f3247988c7b0c4a000edc0f950`
 
 ```text
@@ -713,7 +713,7 @@ e2e.log:34: 14 passed (19.0s)
 - Type: extract of scoring logs
 - Date: 2026-12-05
 - Supports: 20 application unit, 181 architecture and 18 end-to-end tests passed.
-- File: [`evidence/scoring/lb/test-counts.txt`](evidence/scoring/lb/test-counts.txt)
+- File: [`evidence/scoring/lb/test-counts.txt`](../../evidence/scoring/lb/test-counts.txt)
 - SHA-256: `77a304fab19ecd69870b7e959b29df1bb8a7241bdeb39093afda433aac00a597`
 
 ```text
@@ -729,7 +729,7 @@ e2e.log:39: 18 passed (11.5s)
 - Type: per-session provider counters
 - Date: 2026-12-05
 - Supports: 12 sessions and their final cumulative token counters.
-- File: [`evidence/goal-loop/usage-ledger.json`](evidence/goal-loop/usage-ledger.json)
+- File: [`evidence/goal-loop/usage-ledger.json`](../../evidence/goal-loop/usage-ledger.json)
 - SHA-256: `07d80c143d12b4d8b10572381c124b4ff5ec328daa4d21cb6ac7893c2b73f419`
 
 ```text
@@ -752,7 +752,7 @@ e2e.log:39: 18 passed (11.5s)
 - Type: per-session provider counters
 - Date: 2026-12-05
 - Supports: 83 sessions, including four maintenance sessions.
-- File: [`evidence/stock-headless/usage-ledger.json`](evidence/stock-headless/usage-ledger.json)
+- File: [`evidence/stock-headless/usage-ledger.json`](../../evidence/stock-headless/usage-ledger.json)
 - SHA-256: `73ef0aaf6df7d1eeb30000448fd9c20cba4dbd5cc602b660c03e6d2ee6200919`
 
 ```text
@@ -775,7 +775,7 @@ e2e.log:39: 18 passed (11.5s)
 - Type: per-session provider counters
 - Date: 2026-12-04
 - Supports: 44 sessions, including nine maintenance sessions.
-- File: [`evidence/stock-configured/usage-ledger.json`](evidence/stock-configured/usage-ledger.json)
+- File: [`evidence/stock-configured/usage-ledger.json`](../../evidence/stock-configured/usage-ledger.json)
 - SHA-256: `14539038a36f92c535c024eb158130ef8e16b469c2fb2d5e9f726479eea87585`
 
 ```text
@@ -798,7 +798,7 @@ e2e.log:39: 18 passed (11.5s)
 - Type: per-session provider counters collected after the original report
 - Date: 2026-12-05
 - Supports: 30 sessions excluding shared City maintenance.
-- File: [`evidence/modified-build-basic/usage-ledger.json`](evidence/modified-build-basic/usage-ledger.json)
+- File: [`evidence/modified-build-basic/usage-ledger.json`](../../evidence/modified-build-basic/usage-ledger.json)
 - SHA-256: `2de1c12ec0e79d2118f5791b612d8876bd2df5f7281d803239b8fede015159ce`
 
 ```text
@@ -821,7 +821,7 @@ e2e.log:39: 18 passed (11.5s)
 - Type: per-session provider counters
 - Date: 2026-12-05
 - Supports: 58 sessions, including eight maintenance sessions.
-- File: [`evidence/linear-build/usage-ledger.json`](evidence/linear-build/usage-ledger.json)
+- File: [`evidence/linear-build/usage-ledger.json`](../../evidence/linear-build/usage-ledger.json)
 - SHA-256: `72f7badd176e9ef82414b9b65ca4bd77c49a0066cf5ee87d0ebb3e07d358155b`
 
 ```text
@@ -844,7 +844,7 @@ e2e.log:39: 18 passed (11.5s)
 - Type: user-agreed report requirements
 - Date: 2026-12-05
 - Supports: Findings to explain, including the earlier Linear Build run's delivered 43 of 68.
-- File: [`evidence/report/REPORT-BRIEF.md`](evidence/report/REPORT-BRIEF.md), lines 61-70
+- File: [`evidence/report/REPORT-BRIEF.md`](../../evidence/report/REPORT-BRIEF.md), lines 61-70
 - SHA-256: `47b8f033e7965b5e94a7910013dfc9b8c964bd7d24cca89c4a3fce7f9a5a443f`
 
 ```text
@@ -865,7 +865,7 @@ e2e.log:39: 18 passed (11.5s)
 - Type: coordinator analysis
 - Date: 2026-12-04
 - Supports: Why the same-session path had no worktree and the requirements step missed the request.
-- File: [`evidence/stock-configured/diagnosis.md`](evidence/stock-configured/diagnosis.md)
+- File: [`evidence/stock-configured/diagnosis.md`](../../evidence/stock-configured/diagnosis.md)
 - SHA-256: `8dfa5a6e9e6c6dcce490bd5657bb562303de08d1d8875f8ae421ed010c2eb697`
 
 ```text
@@ -888,7 +888,7 @@ Paths marked `P:` are in the pristine upstream pack, extracted at `campaign/sour
 - Type: historical report
 - Date: 2026-12-05
 - Supports: Default versus configured stock, and the separately authorized modified follow-up.
-- File: [`evidence/report/COMPARISON.md`](evidence/report/COMPARISON.md), lines 92-110
+- File: [`evidence/report/COMPARISON.md`](../../evidence/report/COMPARISON.md), lines 92-110
 - SHA-256: `b0f2a313940be6f9e094139b7a91336a46767a76d8862827cfa5698bac0e11d1`
 
 ```text
@@ -918,7 +918,7 @@ With three prompt edits that supply request retrieval, the work-directory bindin
 - Type: disclosure
 - Date: 2026-12-05
 - Supports: Material retained privately, and placeholders used in sanitized copies.
-- File: [`OMISSIONS.md`](OMISSIONS.md), lines 1-20
+- File: [`OMISSIONS.md`](../../OMISSIONS.md), lines 1-20
 - SHA-256: `3b070ccb2afc38a40efaacb6c3f6b19ffa649cff515b5abbbfbd069210881cbd`
 
 ```text

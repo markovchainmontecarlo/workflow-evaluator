@@ -93,4 +93,6 @@ Command exits (`scored.checks`), repository test counts (`tests`) and independen
 
 ## Session ledgers
 
-`tools/evidence/codex_sessions.py` writes a ledger: `{selection, sessions: [{session, file, cwd, start, end, input, cachedInput, output, reasoning, total, role}], totals}`. `file` and `cwd` are relative to the supplied roots; absolute paths are never written. An attempt's `usage.ledger` points at its ledger and `usage.boundary` states what the selection includes and excludes.
+`tools/evidence/codex_sessions.py` writes a ledger: `{selection, sessions: [{session, files, cwd, start, end, input, cachedInput, output, reasoning, total, role}], totals}`. `files` and `cwd` are relative to the supplied roots; absolute paths are never written. An attempt's `usage.ledger` points at its ledger and `usage.boundary` states what the selection includes and excludes.
+
+Continuation rollout files sharing a native session ID contribute one ledger row. `files` lists every selected rollout relative to the session directory. Counters come from the latest usage observation at or before the requested end, including downward corrections; they are not summed across continuations. Sessions are selected by their recorded start time, so this is not a delta accounting window for conversations started earlier.
