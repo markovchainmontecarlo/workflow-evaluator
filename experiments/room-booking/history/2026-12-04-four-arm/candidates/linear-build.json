@@ -1,0 +1,30 @@
+{
+  "id": "linear-build",
+  "label": "Linear Build",
+  "description": "Maintained custom pack importing upstream Build Basic and supplying overrides and remedies; serial implementation and PR delivery.",
+  "workflow": "Gas City Linear Build",
+  "source": {
+    "kind": "custom-pack",
+    "repository": "https://github.com/markovchainmontecarlo/linear-build (no license selected)",
+    "revision": "7081a7e8e05fae92822eff81d76879abe76bad59",
+    "notes": "Imports upstream gascity-packs 5bf643ca55bd20f080994cc31414ee4596015a0c through City-local copies made by the campaign's installation script."
+  },
+  "modifications": null,
+  "settings": {
+    "interaction_mode": "headless",
+    "drain_policy": "same-session",
+    "review_mode": "agent",
+    "max_iterations": 10,
+    "push": true,
+    "open_pr": true,
+    "implementation session cap": "1 (linear-build pack.toml patch)",
+    "remedies": "City-local work_query for implementation-worker and run-operator, launcher watcher, claim-wait fragment, request work_dir and linear.baseline_sha, root gc.work_dir binding, shared worktree on build/rb4-lb"
+  },
+  "engine": {
+    "name": "Gas City gc 1.5.1, bd 1.3.4",
+    "provider": "codex-cli 0.158.0"
+  },
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "provenance": ["evidence/frozen/FROZEN.md:36-54", "evidence/linear-build/terminal.md:143-158"]
+}

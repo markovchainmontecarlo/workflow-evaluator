@@ -1,0 +1,10 @@
+{
+  "<source-id>": {
+    "title": "<Descriptive title>",
+    "type": "<evidence type>",
+    "date": "YYYY-MM-DD",
+    "path": "evidence/<file>",
+    "lines": "1-20",
+    "supports": "<What this source establishes>"
+  }
+}

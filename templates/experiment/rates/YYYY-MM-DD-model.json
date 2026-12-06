@@ -1,0 +1,12 @@
+{
+  "model": "<model>",
+  "checked": "YYYY-MM-DD",
+  "source": "<pricing url>",
+  "currency": "USD",
+  "perMillion": {
+    "uncachedInput": 0,
+    "cachedInput": 0,
+    "output": 0
+  },
+  "exclusions": "<what the estimate excludes>"
+}

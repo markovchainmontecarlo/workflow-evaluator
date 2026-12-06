@@ -1,0 +1,212 @@
+{
+  "fileName": "room-booking-2026-12-04-executive-report",
+  "title": "Room Booking Levels 1–12: five workflow configurations on one assignment",
+  "subtitle": "Goal Loop, three Build Basic configurations and Linear Build, each given the same brief, model and delivery request. One trial each, December 4–5, 2026.",
+  "kicker": "Workflow evaluation · Historical campaign",
+  "author": "Workflow Evaluator",
+  "footer": "Room Booking comparison, December 4–5, 2026 · Imported historical records · Workflow Evaluator",
+  "coverMeta": [
+    "Independent acceptance: 68 frozen scenarios on the exact delivered or committed candidate",
+    "Model for every contestant role: GPT-6 Luna, high effort",
+    "Report generated from retained records by the Workflow Evaluator"
+  ],
+  "sourcesLede": "Each number in brackets links here. The evidence companion repeats every entry with its file, SHA-256 and an excerpt.",
+  "tables": {
+    "outcomes": {
+      "title": "Outcome",
+      "columns": [
+        { "key": "label", "label": "Configuration", "width": 1.55 },
+        { "key": "candidateRecord.source.kind", "label": "Source identity", "width": 0.95 },
+        { "key": "display.acceptance", "label": "Independent scenarios passed (of 68)", "width": 0.95 },
+        { "key": "display.delivery", "label": "PR delivered", "width": 0.95 },
+        { "key": "display.elapsed", "label": "Elapsed, dispatch to native terminal", "width": 0.95 },
+        { "key": "display.approvalAccuracy", "label": "Approval accuracy", "width": 0.85 }
+      ],
+      "note": "Elapsed is shown only for scorable configurations; recorded timings for all five attempts are in the structured data. A dash marks a value that is unavailable or does not apply. Approval accuracy compares the workflow's own completion claim with independent acceptance."
+    },
+    "resources": {
+      "title": "Resource use",
+      "columns": [
+        { "key": "label", "label": "Configuration", "width": 1.55 },
+        { "key": "display.totalTokens", "label": "Total tokens", "width": 1.0 },
+        { "key": "display.cost", "label": "Estimated API cost", "width": 0.75 },
+        { "key": "display.sessions", "label": "Provider sessions", "width": 0.7 },
+        { "key": "display.peakImplementationWorkers", "label": "Peak parallel implementation workers", "width": 0.85 },
+        { "key": "display.nativeRounds", "label": "Native review or work rounds", "width": 1.5 }
+      ],
+      "note": "Usage is recorded for unscorable attempts too: unscorable is not unmeasured. Round kinds differ by workflow and are not interchangeable. Cost applies dated GPT-6 Luna API rates to observed token categories [[cite:rates]]; it excludes cache writes and tool fees and is not a subscription charge."
+    },
+    "candidates": {
+      "title": "Reviewed versus delivered candidate",
+      "columns": [
+        { "key": "label", "label": "Configuration", "width": 1.3 },
+        { "key": "display.reviewedCandidate", "label": "What the workflow approved or rejected, and what reached the PR", "width": 3.2 },
+        { "key": "native.claim", "label": "Native terminal claim", "width": 2.2 }
+      ]
+    },
+    "recovery": {
+      "title": "Failures, recovery and interventions",
+      "columns": [
+        { "key": "label", "label": "Configuration", "width": 1.1 },
+        { "key": "display.recovery", "label": "Failure → following action (actor)", "width": 3.3 },
+        { "key": "display.interventions", "label": "Interventions (actor)", "width": 2.2 }
+      ],
+      "note": "Actors: native (the workflow's own mechanism), autonomous (the contestant agent), pack-remedy (declared custom-pack setup), operator (attributed human action), unknown (no record names the writer)."
+    },
+    "tests": {
+      "title": "Tests on independently scored commits",
+      "attempts": ["a1-goal-loop", "f1-modified-build-basic", "a2-linear-build"],
+      "columns": [
+        { "key": "label", "label": "Configuration", "width": 1.4 },
+        { "key": "display.unitTests", "label": "Application unit", "width": 0.8 },
+        { "key": "display.architectureTests", "label": "Inherited architecture", "width": 0.8 },
+        { "key": "display.e2eTests", "label": "Browser/API end-to-end", "width": 0.85 },
+        { "key": "display.acceptance", "label": "Independent acceptance", "width": 0.85 },
+        { "key": "display.checks", "label": "Command exits: install / verify / build / e2e", "width": 1.1 }
+      ],
+      "note": "Counts come from fresh scoring checkouts [[cite:gl-tests]] [[cite:mod-tests]] [[cite:lb-tests]]. Both stock configurations had no integrated candidate, so they have no test counts; this is not 0 of N."
+    },
+    "usage": {
+      "title": "Token usage by category",
+      "columns": [
+        { "key": "label", "label": "Configuration", "width": 1.45 },
+        { "key": "display.input", "label": "Input", "width": 1.0 },
+        { "key": "display.cachedInput", "label": "Cached input (subset of input)", "width": 1.0 },
+        { "key": "display.output", "label": "Output", "width": 0.8 },
+        { "key": "display.reasoning", "label": "Reasoning (subset of output)", "width": 0.85 },
+        { "key": "display.totalTokens", "label": "Total", "width": 1.0 },
+        { "key": "display.cost", "label": "Estimated cost", "width": 0.7 }
+      ],
+      "note": "Each total sums the final cumulative counters of each selected Codex session once [[cite:usage-gl]] [[cite:usage-stockh]] [[cite:usage-stockc]] [[cite:usage-mod]] [[cite:usage-lb]]. Linear Build's total includes eight database-maintenance sessions (2,445,399 tokens); the stock totals include four and nine such sessions; the modified follow-up excludes shared maintenance. The modified follow-up's usage was collected after the original comparison and is recorded as a dated correction."
+    }
+  },
+  "sections": [
+    {
+      "name": "Executive summary",
+      "title": "Two configurations delivered a pull request; none passed every scenario",
+      "lede": "Goal Loop delivered the most correct product fastest and at the lowest cost of the delivered configurations. Stock Build Basic produced nothing scorable in either configuration; with three prompt overrides it delivered. Linear Build built a nearly complete product but never approved or delivered it.",
+      "blocks": [
+        { "type": "bullets", "items": [
+          "<b>Goal Loop</b> opened a pull request that passed [[metric:a1-goal-loop.display.acceptance]] independent scenarios in [[metric:a1-goal-loop.display.elapsed]], using [[metric:a1-goal-loop.display.totalTokens]] tokens (about [[metric:a1-goal-loop.display.cost]] at API rates). Its one failure is an explicit requirement: waiting entries must be promoted in join order, and equal join timestamps under the scorer's fixed clock fell back to random order [[cite:gl-scenarios]] [[cite:scoring]].",
+          "<b>Build Basic, modified copy</b> — a separately authorized follow-up with three prompt overrides — delivered a pull request that passed [[metric:f1-modified-build-basic.display.acceptance]] in [[metric:f1-modified-build-basic.display.elapsed]] ([[metric:f1-modified-build-basic.display.cost]]) [[cite:mod-scenarios]]. It is not stock and does not replace the stock result.",
+          "<b>Linear Build</b> implemented all twelve levels; its committed local candidate passed [[metric:a2-linear-build.display.acceptance]], but six review rounds never converged and nothing was delivered after [[metric:a2-linear-build.display.elapsed]] ([[metric:a2-linear-build.display.cost]]) [[cite:lb-terminal]].",
+          "<b>Stock Build Basic</b> produced no scorable candidate. Headless with default settings, it ran up to [[metric:a3-stock-headless.display.peakImplementationWorkers]] implementation workers at once but left the work in nine separate worktrees ([[metric:a3-stock-headless.display.cost]]) [[cite:stockh-terminal]]. Configured for serial PR delivery, it never read the brief and had no worktree, so no implementation started ([[metric:a4-stock-configured.display.cost]]) [[cite:stockc-terminal]]."
+        ] },
+        { "type": "measured", "label": "What the comparison can support", "text": "Each configuration ran once on the same seed, brief, model and delivery request. Differences are observations of whole workflow products and their settings, not measured rates, and they do not isolate the effect of an engine, a prompt change or decomposition itself." },
+        { "type": "paragraph", "text": "Both delivered workflows claimed completion that independent acceptance did not confirm: Goal Loop claimed every requirement complete, and the modified Build Basic review approved its work. Repository tests passed on every scored commit, yet each still missed acceptance behavior. Independent scoring of the exact delivered head remains necessary." }
+      ]
+    },
+    {
+      "name": "Principal comparison",
+      "title": "Outcome and resources by configuration",
+      "lede": "Rows follow the configurations' relationship: Goal Loop, stock Build Basic as shipped, stock Build Basic configured, the modified copy of that configuration, and Linear Build.",
+      "blocks": [
+        { "type": "table", "table": "outcomes" },
+        { "type": "table", "table": "resources" },
+        { "type": "paragraph", "style": "note", "text": "Scenario results: [[cite:gl-scenarios]] [[cite:mod-scenarios]] [[cite:lb-scenarios]]. Delivery readback: [[cite:gl-delivery]] [[cite:lb-delivery]] [[cite:mod-excerpts]]. Concurrency: [[cite:lb-concurrency]] [[cite:stockh-concurrency]]." }
+      ]
+    },
+    {
+      "name": "Principal comparison",
+      "title": "What each workflow approved and what reached the pull request",
+      "newPage": true,
+      "blocks": [
+        { "type": "table", "table": "candidates" },
+        { "type": "table", "table": "recovery" },
+        { "type": "paragraph", "style": "note", "text": "Sources: [[cite:gl-terminal]] [[cite:lb-terminal]] [[cite:lb-remedies]] [[cite:stockh-hook]] [[cite:stockc-terminal]] [[cite:repair]] [[cite:mod-excerpts]] [[cite:hook-trust]]." }
+      ]
+    },
+    {
+      "name": "Methods",
+      "title": "Setting, controls, variations and measurement",
+      "lede": "A run is one fresh implementation attempt. Four configurations ran once each, and one modified follow-up was authorized after the configured stock attempt failed. This is not a statistical reliability study.",
+      "blocks": [
+        { "type": "heading", "text": "Setting and task" },
+        { "type": "paragraph", "text": "Room Booking is a software assignment built on an existing Golden Path-derived application foundation. Twelve cumulative levels, supplied together in one brief, ask for rooms and bookings; conflicts and cancellation; booking policies; room features and availability search; editing with version checks; local time and opening hours; concurrency and idempotency; recurring series; series operations; room closures; and waitlists with automatic promotion [[cite:brief]]. Every contestant role used GPT-6 Luna at high effort. A separate coordinator, not a contestant, prepared, observed and scored the attempts. All attempts shared one local Mac with isolated repositories, databases, ports and workflow homes, so host contention is a timing limitation." },
+        { "type": "heading", "text": "What stayed the same" },
+        { "type": "bullets", "items": [
+          "The seed commit 7f3abcb5 and the frozen written Levels 1–12 brief. Gas City configurations received the brief verbatim as their request; Goal Loop received the same text nested in its Goal file [[cite:frozen]].",
+          "A fresh private repository per contestant, the same inherited foundation and its verification, the same model and effort, and the same delivery request: one open, unmerged pull request against main.",
+          "The independent scorer and earlier diagnoses were withheld from every contestant. Scenario definitions and the exact-head scoring sequence were frozen; scenarios used a fixed clock, and required repository checks ran with it unset.",
+          "Every Gas City configuration used engine 1.5.1 and upstream pack 5bf643c. Goal Loop ran on Temporal, so the comparison does not hold the engine constant across products.",
+          "A common 24-hour cutoff. Workflow limits differ in kind: 40 Goal Loop work rounds are not ten Build Basic iterations or six review attempts."
+        ] },
+        { "type": "heading", "text": "What differed" },
+        { "type": "static-table", "title": "Configuration matrix", "widths": [1.1, 1.05, 1.0, 1.0, 1.05, 1.1],
+          "columns": ["Dimension", "Goal Loop", "Build Basic, stock headless", "Build Basic, stock configured", "Build Basic, modified copy", "Linear Build"],
+          "rows": [
+            ["Execution arrangement", "Whole-goal assessor–worker loop on Temporal", "Gas City Build Basic", "Same stock pack", "Local copy of the stock pack", "Custom pack extending Build Basic"],
+            ["Source customization", "None to the selected version", "None", "None", "Three prompt files changed", "Maintained formulas, prompts, checks and remedies"],
+            ["Implementation arrangement", "Whole-goal work turns", "Separate per-item worktrees", "Shared-session path", "Prepared shared worktree and ordered tasks", "Prepared shared worktree and ordered tasks"],
+            ["Implementation session cap", "Sequential loop", "No configured cap", "One", "One", "One"],
+            ["Interaction", "Unattended", "Headless", "Headless", "Headless", "Headless"],
+            ["Publication", "Required by the Goal", "Switches off (default)", "Switches on", "Switches on", "Switches on"],
+            ["Review and repair", "Assessor with independent verification", "Stock parallel review lanes", "Stock parallel review lanes", "Stock lanes; repair and final review as observed", "Modified lane ownership, evidence handoff and candidate checks"],
+            ["Claim remedies", "Not applicable", "None", "None", "None", "Claim filter, watcher and shared fragment"],
+            ["Provider binary", "Codex 0.160.1 through ACP", "Codex CLI 0.158.0", "Codex CLI 0.158.0", "Codex CLI 0.158.0", "Codex CLI 0.158.0"]
+          ],
+          "note": "Native configuration changes keep a stock source identity; prompt or formula edits do not. Different host and packet settings can matter even with the same model [[cite:frozen]]." },
+        { "type": "paragraph", "text": "The modified copy changed three prompts, each for a stated purpose [[cite:patch]]: <b>repository binding</b> records the launcher repository root as the workflow's work directory; <b>request retrieval</b> makes the requirements step read the original request and context as the product brief; <b>task ordering</b> binds every implementation task to one prepared shared worktree and chains the tasks in order. Together they recreate parts of Linear Build's remedies. The copy used the native pack mechanism but had no separately maintained custom-pack identity; Linear Build did." },
+        { "type": "heading", "text": "What was measured and how" },
+        { "type": "bullets", "items": [
+          "<b>Independent correctness.</b> 68 frozen scenarios on the exact delivered PR head, or on an explicitly identified committed local candidate when nothing was delivered. No candidate was assembled or repaired by the coordinator. The positive control passed 68 of 68 and the unmodified seed 0 of 68, so the scorer discriminates [[cite:controls-pos]] [[cite:controls-neg]]. Every scored failure traced to an explicit requirement, not to one of the five audited assertions beyond the brief's wording [[cite:audit]] [[cite:scoring]].",
+          "<b>Repository verification and tests.</b> A fresh scoring checkout ran install, verify, build and end-to-end commands; exits are kept as exits, and test counts are read separately from the logs.",
+          "<b>Delivery.</b> PR existence, open and unmerged state, base and head read back and compared with the remote branch.",
+          "<b>Native outcome and approval accuracy.</b> Workflow-owned terminal records compared with independent acceptance. Approval and correctness are separate observations.",
+          "<b>Elapsed.</b> Dispatch acknowledgment to the native terminal timestamp: wall-clock, not model time. Stock headless includes an observed hook-review block of about 4h18m [[cite:stockh-hook]].",
+          "<b>Usage and cost.</b> Final cumulative input, cached input and output counters summed once per selected Codex session within recorded directory and time boundaries; cached input is part of input and reasoning is part of output. Cost applies December 5 GPT-6 Luna API rates [[cite:rates]].",
+          "<b>Sessions, rounds and concurrency.</b> Provider sessions are counted from session files; native rounds from workflow records; peak implementation overlap separately from overlap across all roles.",
+          "<b>Recovery and interventions.</b> Each failure, the following action and its actor. Missing attribution stays unknown."
+        ] },
+        { "type": "heading", "text": "Foundation verification, application tests and independent acceptance" },
+        { "type": "paragraph", "text": "Every contestant inherited the same foundation, which already carried substantial engineering verification: architecture boundaries, lint, typechecking, builds and 181 architecture tests. Those 181 tests are inherited foundation checks, not Room Booking behavior tests. Three evidence categories are therefore kept apart: <b>foundation verification</b> (inherited architecture tests, lint, typecheck and build), <b>application tests</b> (Room Booking unit and browser/API end-to-end tests the contestants wrote or changed), and <b>independent acceptance</b> (the withheld 68-scenario suite derived from the shared brief)." },
+        { "type": "table", "table": "tests" },
+        { "type": "paragraph", "text": "These are results on independently scored exact commits, not a claim that every in-run test command passed. Linear Build's in-run verification stayed unresolved, yet its committed candidate passed fresh checks. Each candidate passed its own repository tests and still missed acceptance behavior. Test counts do not establish equivalent coverage, and one test can assert several behaviors." },
+        { "type": "table", "table": "usage" },
+        { "type": "heading", "text": "Interpretation boundaries" },
+        { "type": "bullets", "items": [
+          "Stock headless versus stock configured changes several settings together: drain policy, publication switches and the session cap.",
+          "Stock configured versus modified Build Basic adds three prompt overrides and recorded startup corrections.",
+          "Stock configured versus Linear Build adds the maintained pack and its remedies.",
+          "Goal Loop versus each Gas City configuration compares complete workflow products and hosts.",
+          "The modified follow-up is not a replacement outcome for failed stock. None of these contrasts identifies the isolated causal effect of an override, of decomposition or of an engine."
+        ] }
+      ]
+    },
+    {
+      "name": "Findings",
+      "title": "What the trial shows, and what it does not",
+      "blocks": [
+        { "type": "heading", "text": "Linear Build improved in correctness and regressed in delivery" },
+        { "type": "paragraph", "text": "This Linear Build revision reached [[metric:a2-linear-build.display.acceptance]] on its committed local candidate; an earlier Linear Build run on the same assignment delivered a pull request that passed 43 of 68 [[cite:report-brief]]. This time nothing was delivered. Its review checks did reach acceptance, but later check results and installs became unobservable across turns, and in the sixth review round one reviewer substituted a literal placeholder in a prompt file name, which aborted synthesis and repair [[cite:lb-terminal]]. The earlier explanation that evidence never transferred between turns is inaccurate. Which prompt changes caused the correctness gain is not isolated." },
+        { "type": "heading", "text": "Equal scenario counts, different misses and approval practices" },
+        { "type": "paragraph", "text": "Modified Build Basic and Linear Build each passed 66 of 68, but missed different behaviors. Linear Build omitted the failing occurrence's start time on a non-conflict series rule and the queue position in the waitlist join response; the modified copy returned an opening-hours error where a series conflict should take precedence, and shared the missing occurrence start [[cite:scoring]]." },
+        { "type": "paragraph", "text": "Their approval practices also differed. The modified copy recovered from an inconsistent dependency installation, and its review caught and fixed the tied-timestamp ordering defect that Goal Loop missed. It then approved an uncommitted worktree at the seed commit, declared its repair done without another independent approval round, and created the delivered commit during publication [[cite:mod-excerpts]]. Linear Build's design approves an exact clean commit; that guarantee refused to publish here. The two are not equivalent assurances." },
+        { "type": "heading", "text": "Parallel activity is not integrated progress" },
+        { "type": "paragraph", "text": "Stock headless ran up to six implementation workers at once, each in its own worktree from the seed. Seven work items committed level work, but no commit contains the others, the frontend item found only the starting shell, and integration never ran [[cite:stockh-terminal]] [[cite:stockh-concurrency]]. Its publication switches were off by default, so it could not have delivered a pull request in any case." },
+        { "type": "heading", "text": "The configured stock path stopped on two stock gaps" },
+        { "type": "paragraph", "text": "With serial PR delivery configured through native settings, the requirements step never read the request that carried the brief, and the same-session path created no worktree, so implementation and review had nowhere to work [[cite:stockc-terminal]] [[cite:stockc-diagnosis]]. The modified copy's three overrides address exactly these gaps, and with them the same engine and settings delivered [[cite:comparison]]." },
+        { "type": "heading", "text": "Some engine safeguards were not exercised" },
+        { "type": "paragraph", "text": "No prerequisite or preflight check failed on the modified copy's successful path, so its run does not show that failed-prerequisite gating is unnecessary. Causes behind root claiming and worker demand remain partly unresolved." },
+        { "type": "hypothesis", "label": "Hypotheses, not findings", "text": "Workflow granularity, staged review, engine defects, ownership of host tools, accumulated pack complexity and model judgment could each explain part of these differences. One trial per configuration cannot separate them, and this report does not settle an architectural verdict." }
+      ]
+    },
+    {
+      "name": "Limitations and disclosures",
+      "title": "Conditions a reader should weigh",
+      "blocks": [
+        { "type": "bullets", "items": [
+          "<b>One trial each.</b> No configuration was repeated; variation between runs of the same configuration is unknown.",
+          "<b>Shared host.</b> All attempts ran on one machine at the same time; elapsed times include contention.",
+          "<b>Unequal trust interventions.</b> Codex hook-trust entries for Linear Build and stock configured were written after dispatch by an unrecorded writer, contrary to the frozen plan; stock headless received none until a later unattributed write ended its four-hour block. The modified follow-up's folder and hook trust were attributed startup repairs [[cite:hook-trust]] [[cite:repair]]. Operator conditions were not fully controlled.",
+          "<b>Different provider binaries.</b> Goal Loop used Codex 0.160.1 through ACP; Gas City configurations used Codex CLI 0.158.0 [[cite:frozen]].",
+          "<b>Usage boundaries.</b> Maintenance sessions are included in Linear Build and the stock totals and excluded from the modified follow-up. Totals are preserved as recorded and the difference is disclosed.",
+          "<b>Corrections.</b> The original comparison lacked the modified follow-up's usage; it was collected on December 5 and is recorded as a dated correction without changing any outcome.",
+          "<b>Visual design was not assessed.</b> The brief freezes accessible names for browser checks; other interface design was the contestant's choice and is not a criterion here.",
+          "<b>Historical seed.</b> These results describe a private Golden Path-derived seed. The repository's current Room Booking setup uses the public Application Foundation with an adapted brief and harness; it has not been run, and these results do not describe it.",
+          "<b>Published evidence.</b> Provider transcripts, contestant repositories and unlicensed workflow sources are retained privately; the evidence companion lists what is published [[cite:omissions]]."
+        ] }
+      ]
+    }
+  ]
+}

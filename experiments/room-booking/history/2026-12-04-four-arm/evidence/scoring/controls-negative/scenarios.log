@@ -1,0 +1,72 @@
+L1 create FAIL —  expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L1 duplicate FAIL — create room {"name":"Boreal 1duplicate61030-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L1 validation FAIL — {"name":"","capacity":5} expected 400 VALIDATION_FAILED, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L1 order FAIL — create room {"name":"zz-1order61997-1-b","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L1 not-found FAIL —  expected 404 NOT_FOUND, got 404 {"message":"Cannot GET /api/rooms/00000000-0000-4000-8000-000000000000","error":"Not Found","statusCode":404}
+L1 clock FAIL — health now: undefined vs 2027-03-01T08:00:00Z
+L1 origin FAIL —  expected 403, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L1 persist FAIL — create room {"name":"Room 1persist63283-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L1 ui FAIL — locator.waitFor: Timeout 10000ms exceeded.
+Call log:
+  - waiting for getByRole('heading', { name: 'Rooms' }) to be visible
+
+L2 create FAIL — create room {"name":"Room 2create75006-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L2 normalize FAIL — create room {"name":"Room 2normalize75652-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L2 rules FAIL — create room {"name":"Room 2rules76314-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L2 list FAIL — create room {"name":"Room 2list76953-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L2 ui FAIL — create room {"name":"Page Room 2ui77707-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L3 conflict FAIL — create room {"name":"Room 3conflict78834-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L3 adjacent FAIL — create room {"name":"Room 3adjacent79157-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L3 cancel FAIL — create room {"name":"Room 3cancel79804-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L3 filter FAIL — create room {"name":"Room 3filter80467-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L3 ui FAIL — create room {"name":"Cancel Room 3ui80904-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L4 grid FAIL — create room {"name":"Room 4grid82142-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L4 duration FAIL — create room {"name":"Room 4duration82872-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L4 window FAIL — create room {"name":"Room 4window83519-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L4 started FAIL — create room {"name":"Room 4started84174-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L4 order FAIL — create room {"name":"Room 4order84838-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L4 ui FAIL — create room {"name":"Room 4ui85598-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L5 features FAIL — create room {"name":"Room 5features86722-1","capacity":10,"features":["whiteboard","projector","whiteboard"]} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L5 patch FAIL — create room {"name":"Room 5patch87373-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L5 search FAIL — create room {"name":"S 5search88023-1 b","capacity":4,"features":["projector"]} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L5 errors FAIL —  expected 400 INVALID_INTERVAL, got 404 {"message":"Cannot GET /api/availability?start=2027-03-05T10:00:00Z&end=2027-03-05T09:00:00Z","error":"Not Found","statusCode":404}
+L5 ui FAIL — create room {"name":"Find 5ui89442-1 hit","capacity":40,"features":["whiteboard"]} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L6 versions FAIL — create room {"name":"Room 6versions90585-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L6 edit-rules FAIL — create room {"name":"Room 6edit-rules91228-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L6 stale FAIL — create room {"name":"Room 6stale91549-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L6 limits FAIL — create room {"name":"Room 6limits92189-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L6 ui FAIL — create room {"name":"Room 6ui92618-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L7 timezone FAIL — create room {"name":"Room 7timezone93716-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L7 hours-validation FAIL — create room {"name":"Room 7hours-validation94038-1","capacity":10,"timeZone":"America/New_York","openingHours":{"mon":[{"open":"09:00","close":"17:00"}],"tue":[{"open":"09:00","close":"12:00"},{"open":"13:00","close":"17:00"}],"wed":[{"open
+L7 inside-hours FAIL — create room {"name":"Room 7inside-hours94684-1","capacity":10,"timeZone":"America/New_York","openingHours":{"mon":[{"open":"09:00","close":"17:00"}],"tue":[{"open":"09:00","close":"12:00"},{"open":"13:00","close":"17:00"}],"wed":[{"open":"0
+L7 order-edit FAIL — create room {"name":"Room 7order-edit95339-1","capacity":10,"timeZone":"Europe/London","openingHours":{"tue":[{"open":"08:00","close":"18:00"}]}} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404
+L7 availability FAIL — create room {"name":"AV 7availability95668-1 open","capacity":77} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L7 ui FAIL — create room {"name":"Room 7ui96092-1","capacity":10,"timeZone":"America/New_York"} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L8 concurrent-create FAIL — create room {"name":"Room 8concurrent-create96824-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L8 concurrent-edit FAIL — create room {"name":"Room 8concurrent-edit97484-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L8 concurrent-move FAIL — create room {"name":"Room 8concurrent-move97822-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L8 idempotent FAIL — create room {"name":"Room 8idempotent98146-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L8 concurrent-retry FAIL — create room {"name":"Room 8concurrent-retry98469-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L9 daily FAIL — create room {"name":"Room 9daily99146-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L9 dst FAIL — create room {"name":"Room 9dst99469-1","capacity":10,"timeZone":"America/New_York"} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L9 conflict FAIL — create room {"name":"Room 9conflict99791-1","capacity":10,"openingHours":{"mon":[{"open":"08:00","close":"18:00"}],"tue":[{"open":"08:00","close":"18:00"}],"wed":[{"open":"08:00","close":"18:00"}],"thu":[{"open":"08:00","close":"18:00"}],"f
+L9 rules FAIL — create room {"name":"Room 9rules116-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L9 ui FAIL — create room {"name":"Room 9ui580-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L10 cancel-all FAIL — create room {"name":"Room 10cancel-all1678-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L10 cancel-following FAIL — create room {"name":"Room 10cancel-following2002-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L10 single FAIL — create room {"name":"Room 10single2643-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L10 exception-rename FAIL — create room {"name":"Room 10exception-rename2968-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L10 ui FAIL — create room {"name":"Room 10ui3397-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L11 crud FAIL — create room {"name":"Room 11crud4450-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L11 refuse FAIL — create room {"name":"Room 11refuse5101-1","capacity":10,"openingHours":{"thu":[{"open":"08:00","close":"18:00"}],"fri":[{"open":"08:00","close":"18:00"}]}} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statu
+L11 series FAIL — create room {"name":"Room 11series5742-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L11 closing-over FAIL — create room {"name":"Room 11closing-over6064-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L11 availability FAIL — create room {"name":"Room 11availability6715-1","capacity":91} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L11 ui FAIL — create room {"name":"Room 11ui7144-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L12 join FAIL — create room {"name":"Room 12join8214-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L12 promote-cancel FAIL — create room {"name":"Room 12promote-cancel8539-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L12 promote-many FAIL — create room {"name":"Room 12promote-many8863-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L12 promote-edit-series FAIL — create room {"name":"Room 12promote-edit-series9186-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L12 expire-withdraw FAIL — create room {"name":"Room 12expire-withdraw9510-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L12 ui FAIL — create room {"name":"Room 12ui9938-1","capacity":10} expected 201, got 404 {"message":"Cannot POST /api/rooms","error":"Not Found","statusCode":404}
+L1:FAIL(0/9) L2:FAIL(0/5) L3:FAIL(0/5) L4:FAIL(0/6) L5:FAIL(0/5) L6:FAIL(0/5) L7:FAIL(0/6) L8:FAIL(0/5) L9:FAIL(0/5) L10:FAIL(0/5) L11:FAIL(0/6) L12:FAIL(0/6)

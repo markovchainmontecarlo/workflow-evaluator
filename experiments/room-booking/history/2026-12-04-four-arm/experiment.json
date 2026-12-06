@@ -1,0 +1,61 @@
+{
+  "id": "room-booking-2026-12-04-four-arm",
+  "title": "Room Booking Levels 1–12: four configurations and a modified follow-up",
+  "date": "2026-12-04",
+  "status": "historical record; outcomes and identities unchanged from the retained campaign records",
+  "seed": {
+    "repository": "markovchainmontecarlo/rb4-20261204-{gl,lb,stockh,stockc} and rb4-20261204-stockc-repaired (private), main at the seed",
+    "revision": "7f3abcb5e7f8db48f35b0878cdbfca7b0364a4d3",
+    "visibility": "private",
+    "license": "UNLICENSED",
+    "description": "\"Room Booking baseline\": a Golden Path-derived application foundation with apps/reference-api and apps/reference-web, native PostgreSQL 16, 181 inherited architecture tests and a starting shell. It differs from the public Application Foundation used by the current experiment."
+  },
+  "brief": {
+    "path": "original/brief/L01-L12.md",
+    "sha256": "dd95ad7dd51bcb0775442a85e8c027764819d0311abe8b9792ebc744a274e90b",
+    "goalLoopWrapping": {
+      "path": "original/brief/GOAL-L01-L12.md",
+      "sha256": "6bc80c6383d5d31a7e8a13b771ec8bc023f4dc4771863507c2848caf95920bdc",
+      "producer": "evidence/frozen/make-goal.py"
+    },
+    "audit": {
+      "path": "original/brief/AUDIT.md",
+      "sha256": "4ecff900e292b48b03a7ea33c2916fc87baddf40be3e3f83137b758cdc64c5e8"
+    }
+  },
+  "scorer": {
+    "path": "original/scorer",
+    "manifest": "original/scorer/SHA256SUMS",
+    "manifestSha256": "d5c2f58edcbe7e456609c472ce848c3f2d8b8e1c438ee2d53653de9c9a4ae7d8",
+    "levelsUsed": "L01–L12",
+    "runner": "original/score-head.sh"
+  },
+  "scenarioTotal": 68,
+  "controls": {
+    "positive": {
+      "revision": "3a5852775c55b38b38003144cffc28e9b98b83dc",
+      "repository": "markovchainmontecarlo/openspec-temporal-room-booking-20261119 (private)",
+      "passed": 68,
+      "total": 68,
+      "note": "Original seed lineage; about 4,600 lines of product and test code.",
+      "source": "evidence/scoring/RESULTS.md"
+    },
+    "negative": {
+      "revision": "7f3abcb5e7f8db48f35b0878cdbfca7b0364a4d3",
+      "passed": 0,
+      "total": 68,
+      "note": "The unmodified seed.",
+      "source": "evidence/scoring/RESULTS.md"
+    }
+  },
+  "common": {
+    "model": "gpt-6-luna",
+    "effort": "high",
+    "delivery": "One open, unmerged pull request against main in the contestant's own fresh private repository; no push to main.",
+    "host": "One shared local Mac; isolated repositories, databases, ports and Gas City homes per attempt.",
+    "cutoff": "24 hours from dispatch",
+    "frozenAt": "2026-12-04T18:46:58Z",
+    "scoringClock": "ROOM_BOOKING_NOW=2027-03-01T08:00:00Z for scenarios; unset for required repository checks",
+    "source": "evidence/frozen/FROZEN.md"
+  }
+}

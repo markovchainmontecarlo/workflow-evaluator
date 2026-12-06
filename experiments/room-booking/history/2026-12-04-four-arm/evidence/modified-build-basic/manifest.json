@@ -1,0 +1,23 @@
+{
+  "label": "repaired configured stock follow-up",
+  "originalRoot": "pr-xph",
+  "request": "rr-81s",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "repo": "markovchainmontecarlo/rb4-20261204-stockc-repaired",
+  "rig": "repaired",
+  "city": "<arms>/stockc/city",
+  "gcHome": "<arms>/stockc/gc-home",
+  "upstream": "5bf643ca55bd20f080994cc31414ee4596015a0c",
+  "changedFiles": {
+    "assets/workflows/build-base/prepare.md": "3a521457aa31d4fc7b24b83fecccee5b7485d022818d47275e268c277e3e9055",
+    "assets/workflows/build-basic/requirements.md": "0b0898ff34eff6fca277c582f1bb41a4049b1dd75076a9008682b1d48f34ed35",
+    "assets/workflows/build-basic/decompose.md": "9f2f2edc99261c2a9ecf4160546a316f4cf927a81fde12fbe22b869490bc42f4"
+  },
+  "createdAt": "2026-12-04T21:52:12.084364+00:00",
+  "cleanup": "Suspend only rig repaired; preserve shared stockc City until original campaign cleanup includes both rigs.",
+  "root": "rr-vd4",
+  "executionReceipt": "<campaign>/attempts/stockc-repaired/execution-corrected.json",
+  "supersededSetupRoot": "rr-cij",
+  "setupCorrection": "Rig role import initially resolved upstream pack. Suspended rig, corrected roles import to local repaired pack, replaced workflow through native sling --force, verified new gc.formula_source before resume."
+}

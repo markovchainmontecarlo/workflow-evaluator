@@ -1,0 +1,40 @@
+{
+  "id": "room-booking-application-foundation",
+  "title": "Room Booking Levels 1–12 on Application Foundation",
+  "date": "2026-12-05",
+  "status": "untested and unvalidated; no attempt, scoring or control run exists",
+  "seed": {
+    "repository": "https://github.com/markovchainmontecarlo/application-foundation",
+    "revision": "64dc5594520e86dd3256a14b6590be08c7b6a028",
+    "visibility": "public",
+    "license": "MIT",
+    "description": "Application Foundation: Nx workspace with apps/app-web, apps/app-api and a shared identity service; Compose PostgreSQL 18 and Mailpit; no seed edits."
+  },
+  "brief": {
+    "path": "brief/L01-L12.md",
+    "sha256": "a03b7639ef935da159a881a3dfb51e57e596b172b368f43b7d6e074667a0c152",
+    "changes": "brief/CHANGES.md",
+    "derivedFrom": "history/2026-12-04-four-arm/original/brief/L01-L12.md (sha256 dd95ad7dd51bcb0775442a85e8c027764819d0311abe8b9792ebc744a274e90b)"
+  },
+  "scorer": {
+    "path": "scoring",
+    "manifest": "scoring/SHA256SUMS",
+    "manifestSha256": "2a09b75566ae460eb87177a6eacfbcb683e00d8d8b83cb122d937658206f25ec",
+    "levelsUsed": "L01–L12",
+    "runner": "scoring/score-head.sh",
+    "derivedFrom": "history/2026-12-04-four-arm/original/scorer (lib.mjs and level modules unchanged; run.mjs adapted for database provisioning and the foundation's entry points)"
+  },
+  "scenarioTotal": 68,
+  "controls": {
+    "positive": { "missing": "unavailable", "reason": "No Room Booking implementation exists on Application Foundation." },
+    "negative": { "missing": "not-measured", "reason": "The seed has not been scored with the adapted harness." }
+  },
+  "common": {
+    "model": "gpt-6-luna",
+    "effort": "high",
+    "delivery": "One open, unmerged pull request against main in the contestant's own fresh repository; no push to main.",
+    "host": "Chosen per trial; record contention and isolation in the trial's evidence.",
+    "cutoff": "24 hours from dispatch",
+    "scoringClock": "ROOM_BOOKING_NOW=2027-03-01T08:00:00Z for scenarios; unset for required repository checks"
+  }
+}

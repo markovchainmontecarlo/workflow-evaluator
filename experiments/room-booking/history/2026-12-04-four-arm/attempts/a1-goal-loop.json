@@ -1,0 +1,75 @@
+{
+  "id": "a1-goal-loop",
+  "order": 1,
+  "candidate": "goal-loop",
+  "kind": "initial",
+  "parent": null,
+  "dispatch": "2026-12-04T18:47:17Z",
+  "terminal": "2026-12-04T21:14:51Z",
+  "timingNotes": [],
+  "native": {
+    "id": "Temporal workflow rb4-20261204-gl, run 01a24261-d30a-73d0-9653-b259bb9c7251",
+    "status": "COMPLETED",
+    "claim": "achieved: \"all requirement IDs are complete … PR #1 is open and unmerged against main\"",
+    "claimsComplete": true
+  },
+  "delivery": {
+    "pr": "markovchainmontecarlo/rb4-20261204-gl#1",
+    "state": "OPEN",
+    "merged": false,
+    "head": "f532a758b948b11b15ae3927d174296292d3d14c",
+    "remoteMatches": true
+  },
+  "scored": {
+    "sha": "f532a758b948b11b15ae3927d174296292d3d14c",
+    "kind": "PR head",
+    "checks": { "install": 0, "verify": 0, "build": 0, "e2e": 0 }
+  },
+  "tests": {
+    "unit": { "passed": 9, "total": 9 },
+    "architecture": { "passed": 181, "total": 181 },
+    "e2e": { "passed": 18, "total": 18 }
+  },
+  "acceptance": {
+    "passed": 67,
+    "total": 68,
+    "failures": [
+      { "scenario": "L12 promote-many", "requirement": "L12.W2", "explicit": true }
+    ]
+  },
+  "usage": {
+    "sessions": 12,
+    "input": 62446265,
+    "cachedInput": 60686720,
+    "output": 297646,
+    "reasoning": 142491,
+    "ledger": "evidence/goal-loop/usage-ledger.json",
+    "boundary": "Codex sessions with working directory in the attempt's application checkout, started 18:47Z–21:20Z. No sessions of this attempt fell outside the window. Goal Loop's own provider-result usage is context-window occupancy and is not used."
+  },
+  "peakImplementationWorkers": 1,
+  "peakAllRoles": { "missing": "not-measured", "reason": "Assessment, work and short helper sessions were not swept together." },
+  "nativeRounds": [
+    { "kind": "work rounds", "count": 4, "limit": 40 },
+    { "kind": "assessments", "count": 5 }
+  ],
+  "reviewedCandidate": "Final assessment cited PR head f532a758; delivered head identical",
+  "recovery": [
+    {
+      "failure": "Work round 1 ended invalid-output (report-submission.json missing)",
+      "action": "runtime committed leftover work as fda77faf and the loop continued after a 60 s timer",
+      "actor": "native",
+      "outcome": "recovered; the commit is part of the delivered branch"
+    }
+  ],
+  "interventions": [],
+  "provenance": [
+    { "claim": "Native status, rounds, assessments and claim", "source": "evidence/goal-loop/terminal.md:9-56" },
+    { "claim": "PR state and head", "source": "evidence/goal-loop/terminal.md:58-67" },
+    { "claim": "Command exits and scenarios", "source": "evidence/scoring/gl/exits.json; evidence/scoring/gl/scenarios.log" },
+    { "claim": "Test counts", "source": "evidence/scoring/gl/test-counts.txt" },
+    { "claim": "L12 failure alignment", "source": "evidence/scoring/RESULTS.md" },
+    { "claim": "Usage", "source": "evidence/goal-loop/usage-ledger.json; evidence/goal-loop/terminal.md:82-100" },
+    { "claim": "No interventions", "source": "evidence/goal-loop/terminal.md:102-104" }
+  ],
+  "corrections": []
+}

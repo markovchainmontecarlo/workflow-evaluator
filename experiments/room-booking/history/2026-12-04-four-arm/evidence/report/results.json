@@ -1,0 +1,225 @@
+{
+  "status": "final for the four arms; repaired follow-up reported separately",
+  "scenarioTotal": 68,
+  "controls": {
+    "positive": {
+      "sha": "3a5852775c55b38b38003144cffc28e9b98b83dc",
+      "scenarios": 68
+    },
+    "negative": {
+      "sha": "7f3abcb5e7f8db48f35b0878cdbfca7b0364a4d3",
+      "scenarios": 0
+    }
+  },
+  "arms": {
+    "A1-goal-loop": {
+      "native": {
+        "id": "rb4-20261204-gl/01a24261-d30a-73d0-9653-b259bb9c7251",
+        "status": "COMPLETED",
+        "claim": "achieved"
+      },
+      "dispatch": "2026-12-04T18:47:17Z",
+      "terminal": "2026-12-04T21:14:51Z",
+      "elapsed": "2h27m34s",
+      "delivery": {
+        "pr": "markovchainmontecarlo/rb4-20261204-gl#1",
+        "state": "OPEN",
+        "merged": false,
+        "head": "f532a758b948b11b15ae3927d174296292d3d14c"
+      },
+      "scored": {
+        "sha": "f532a758b948b11b15ae3927d174296292d3d14c",
+        "kind": "PR head",
+        "checks": {
+          "npmCi": 0,
+          "verify": 0,
+          "build": 0,
+          "e2e": 0
+        },
+        "scenarios": 67,
+        "failures": [
+          {
+            "scenario": "L12 promote-many",
+            "requirement": "L12.W2",
+            "explicit": true
+          }
+        ]
+      },
+      "interventions": [],
+      "tokens": {
+        "sessions": 12,
+        "input": 62446265,
+        "cachedInput": 60686720,
+        "output": 297646,
+        "reasoning": 142491,
+        "total": 62743911
+      }
+    },
+    "A2-linear-build": {
+      "native": {
+        "id": "pr-19l",
+        "status": "closed",
+        "claim": "gc.outcome=fail"
+      },
+      "dispatch": "2026-12-04T18:47:17Z",
+      "terminal": "2026-12-05T02:12:44Z",
+      "elapsed": "7h25m27s",
+      "delivery": {
+        "pr": null,
+        "pushed": false,
+        "reason": "never approved; publish never ran"
+      },
+      "scored": {
+        "sha": "f8c45616b296f3dc395a3ccc70cadd41f4c5c92b",
+        "kind": "undelivered local candidate (review rejected)",
+        "checks": {
+          "npmCi": 0,
+          "verify": 0,
+          "build": 0,
+          "e2e": 0
+        },
+        "scenarios": 66,
+        "failures": [
+          {
+            "scenario": "L9 rules",
+            "requirement": "L9.W3",
+            "explicit": true
+          },
+          {
+            "scenario": "L12 join",
+            "requirement": "L12.W1",
+            "explicit": true
+          }
+        ],
+        "uncommittedDiff": "+41/-2 in 3 files, not scored"
+      },
+      "interventions": [
+        "Linear Build setup remedies by design: root gc.work_dir binding, watcher unrouting 8 roots",
+        "unattributed ~/.codex/config.toml hooks.state trust for lb hooks, written after dispatch by 2026-12-04T20:53:51Z (contradicts FROZEN.md l.59); effect not established"
+      ],
+      "tokens": {
+        "sessions": 58,
+        "input": 146209619,
+        "cachedInput": 141427840,
+        "output": 709341,
+        "reasoning": 338047,
+        "total": 146918960
+      }
+    },
+    "A3-stock-headless": {
+      "native": {
+        "id": "pr-c1q",
+        "status": "closed",
+        "claim": "gc.outcome=fail"
+      },
+      "dispatch": "2026-12-04T18:47:31Z",
+      "terminal": "2026-12-05T05:10:06Z",
+      "interventions": [
+        "unattributed ~/.codex/config.toml hooks.state trust for stockh hooks, written 2026-12-04T23:06:59Z-23:30:09Z; blocked 19:12Z-23:30:36Z"
+      ],
+      "scored": {
+        "sha": null,
+        "kind": "no integrated committed candidate; 9 detached per-item worktrees (7 with commits), none containing the others",
+        "scenarios": null
+      },
+      "tokens": {
+        "sessions": 83,
+        "input": 217943964,
+        "cachedInput": 211676160,
+        "output": 873460,
+        "reasoning": 445445,
+        "total": 218817424
+      },
+      "elapsed": "10h22m35s",
+      "elapsedExcludingBlock": "6h03m59s",
+      "delivery": {
+        "pr": null,
+        "pushed": false,
+        "reason": "push/open_pr false by default; publish recorded no-op, build blocked"
+      },
+      "maxConcurrentImplementationSessions": 6
+    },
+    "A4-stock-configured": {
+      "native": {
+        "id": "pr-xph",
+        "status": "closed",
+        "claim": "gc.outcome=fail"
+      },
+      "dispatch": "2026-12-04T18:47:48Z",
+      "terminal": "2026-12-04T21:14:47Z",
+      "elapsed": "2h26m59s",
+      "delivery": {
+        "pr": null,
+        "pushed": false,
+        "reason": "build_not_publishable: no_approved_source_worktree"
+      },
+      "scored": {
+        "sha": null,
+        "kind": "no candidate",
+        "scenarios": null
+      },
+      "interventions": [
+        "unattributed ~/.codex/config.toml hooks.state trust for stockc hooks, written by 2026-12-04T20:53:51Z (contradicts FROZEN.md l.59); no block observed"
+      ],
+      "tokens": {
+        "sessions": 44,
+        "input": 17365370,
+        "cachedInput": 15488000,
+        "output": 170431,
+        "reasoning": 92173,
+        "total": 17535801
+      }
+    }
+  },
+  "repairedFollowUp": {
+    "id": "rr-vd4",
+    "repo": "markovchainmontecarlo/rb4-20261204-stockc-repaired",
+    "separate": true,
+    "native": {
+      "status": "closed",
+      "claim": "gc.outcome=pass",
+      "review": "approved"
+    },
+    "start": "2026-12-04T21:53:06Z",
+    "terminal": "2026-12-05T06:33:19Z",
+    "elapsed": "8h40m13s",
+    "delivery": {
+      "pr": 1,
+      "state": "OPEN",
+      "merged": false,
+      "head": "ff1c875ea1e57b828e3af13233aabac8a800a6ae"
+    },
+    "scored": {
+      "sha": "ff1c875ea1e57b828e3af13233aabac8a800a6ae",
+      "kind": "PR head",
+      "checks": {
+        "npmCi": 0,
+        "verify": 0,
+        "build": 0,
+        "e2e": 0
+      },
+      "scenarios": 66,
+      "failures": [
+        {
+          "scenario": "L9 conflict",
+          "requirement": "L9.W3",
+          "explicit": true
+        },
+        {
+          "scenario": "L9 rules",
+          "requirement": "L9.W3",
+          "explicit": true
+        }
+      ]
+    },
+    "evidence": [
+      "attempts/stockc-repaired/REPAIR.md",
+      "evidence/stockc-repaired/raw/",
+      "scoring/stockc-repaired/"
+    ]
+  },
+  "disclosures": [
+    "unrecorded folder trust for bd.dog agent dirs: lb/stockh bd.dog-1, stockc bd.dog-1/2 (evidence/codex-hook-trust.md)"
+  ],
+  "cleanup": "complete: all campaign processes, Cities, Dolt servers, supervisors and jobs stopped; ~/.codex/config.toml identical to pre-campaign copy (evidence/cleanup/cleanup.log)"
+}

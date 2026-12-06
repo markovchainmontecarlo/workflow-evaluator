@@ -1,0 +1,5 @@
+verify.log:106: Test Files  4 passed (4)
+verify.log:107: Tests  40 passed (40)
+verify.log:136: Test Files  6 passed (6)
+verify.log:137: Tests  181 passed (181)
+e2e.log:34: 14 passed (19.0s)

@@ -1,0 +1,29 @@
+{
+  "id": "goal-loop",
+  "label": "Goal Loop",
+  "description": "Stock Goal Loop: a whole-goal assessor–worker loop on Temporal.",
+  "workflow": "Goal Loop (plain loop, plan in HANDOFF.md)",
+  "source": {
+    "kind": "stock",
+    "repository": "https://github.com/markovchainmontecarlo/goal-loop-temporal",
+    "revision": "c974865c70d81f4baa34072d42023bc66b1c2405",
+    "notes": "Local pinned candidate; origin/main was 405a3d4 at the time. No source customization to the selected version."
+  },
+  "modifications": null,
+  "settings": {
+    "workRounds": 40,
+    "turnTimeoutMs": 7200000,
+    "assessAfterLastWork": true,
+    "sessions": { "assess": "continuing", "work": "fresh" },
+    "backend": "acp/codex",
+    "publication": "PR requested by the brief; no workflow switch",
+    "interaction": "unattended"
+  },
+  "engine": {
+    "name": "Temporal (localhost:7233, shared namespace default)",
+    "provider": "@openai/codex 0.160.1 through @agentclientprotocol/codex-acp 2.2.2"
+  },
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "provenance": ["evidence/frozen/FROZEN.md:20-52", "evidence/goal-loop/terminal.md:9-16"]
+}

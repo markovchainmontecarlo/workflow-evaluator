@@ -1,0 +1,204 @@
+{
+  "fileName": "<experiment-id>-executive-report",
+  "title": "<Conclusion-oriented report title>",
+  "subtitle": "<What was compared, under which common conditions, and when>",
+  "kicker": "Workflow evaluation",
+  "author": "Workflow Evaluator",
+  "footer": "<Short report name · date>",
+  "coverMeta": [
+    "<Scoring basis>",
+    "<Model and effort>",
+    "<Evidence basis>"
+  ],
+  "sourcesLede": "Each number in brackets links here. The evidence companion repeats every entry with its file, SHA-256 and an excerpt.",
+  "tables": {
+    "outcomes": {
+      "title": "Outcome",
+      "columns": [
+        {
+          "key": "label",
+          "label": "Configuration",
+          "width": 1.5
+        },
+        {
+          "key": "candidateRecord.source.kind",
+          "label": "Source identity",
+          "width": 0.9
+        },
+        {
+          "key": "display.acceptance",
+          "label": "Independent scenarios passed",
+          "width": 0.9
+        },
+        {
+          "key": "display.delivery",
+          "label": "PR delivered",
+          "width": 0.9
+        },
+        {
+          "key": "display.elapsed",
+          "label": "Elapsed",
+          "width": 0.9
+        },
+        {
+          "key": "display.approvalAccuracy",
+          "label": "Approval accuracy",
+          "width": 0.8
+        }
+      ],
+      "note": "A dash marks a value that is unavailable or does not apply."
+    },
+    "resources": {
+      "title": "Resource use",
+      "columns": [
+        {
+          "key": "label",
+          "label": "Configuration",
+          "width": 1.5
+        },
+        {
+          "key": "display.totalTokens",
+          "label": "Total tokens",
+          "width": 1.0
+        },
+        {
+          "key": "display.cost",
+          "label": "Estimated API cost",
+          "width": 0.8
+        },
+        {
+          "key": "display.sessions",
+          "label": "Provider sessions",
+          "width": 0.7
+        },
+        {
+          "key": "display.peakImplementationWorkers",
+          "label": "Peak parallel implementation workers",
+          "width": 0.9
+        },
+        {
+          "key": "display.nativeRounds",
+          "label": "Native rounds",
+          "width": 1.4
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "name": "Executive summary",
+      "title": "<The conclusion>",
+      "lede": "<One or two sentences>",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "<Configuration>: [[metric:<attempt-id>.display.acceptance]] … [[cite:<source-id>]]"
+          ]
+        },
+        {
+          "type": "measured",
+          "label": "What the comparison can support",
+          "text": "<Trial count and what differences can and cannot show>"
+        }
+      ]
+    },
+    {
+      "name": "Principal comparison",
+      "title": "<Main result>",
+      "blocks": [
+        {
+          "type": "table",
+          "table": "outcomes"
+        },
+        {
+          "type": "table",
+          "table": "resources"
+        }
+      ]
+    },
+    {
+      "name": "Methods",
+      "title": "Setting, controls, variations and measurement",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Setting and task"
+        },
+        {
+          "type": "paragraph",
+          "text": "<…>"
+        },
+        {
+          "type": "heading",
+          "text": "What stayed the same"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "<…>"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "What differed"
+        },
+        {
+          "type": "paragraph",
+          "text": "<…>"
+        },
+        {
+          "type": "heading",
+          "text": "What was measured and how"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "<…>"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Interpretation boundaries"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "<…>"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Findings",
+      "title": "<Findings title>",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "<Finding>"
+        },
+        {
+          "type": "paragraph",
+          "text": "<Observation with citations>"
+        },
+        {
+          "type": "hypothesis",
+          "label": "Hypotheses, not findings",
+          "text": "<Explanations the trial cannot establish>"
+        }
+      ]
+    },
+    {
+      "name": "Limitations and disclosures",
+      "title": "Conditions a reader should weigh",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "<…>"
+          ]
+        }
+      ]
+    }
+  ]
+}

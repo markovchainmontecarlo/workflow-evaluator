@@ -1,0 +1,20 @@
+# Modified Build Basic: added lines only.
+#
+# The original 24-line diff compared a local copy of upstream gastownhall/gascity-packs
+# 5bf643ca55bd20f080994cc31414ee4596015a0c (gascity/ pack, no license) with the campaign's
+# modified copy. Removed and context lines are upstream text and are omitted; only the
+# campaign-authored additions are published, with file names and hunk locations.
+# Each addition was inserted at the top of the file (hunk @@ -1,3 +1,5 @@), followed by a blank line.
+# The attempt-specific worktree path is shown as <attempt-worktree>.
+
+## gascity/assets/workflows/build-base/prepare.md  (@@ -1,3 +1,5 @@)
++Record the verified launcher repository root (`git rev-parse --show-toplevel`) on this workflow root as `gc.work_dir` before closing preparation. This is the launcher location; implementation uses the source item work_dir.
++
+
+## gascity/assets/workflows/build-basic/requirements.md  (@@ -1,3 +1,5 @@)
++Read the claimed step, then its `gc.root_bead_id` workflow root. Read the root's `gc.input_convoy_id`; resolve its original request through `gc convoy status <id> --json` children and read each request with `gc bd show <id> --json`. Read the supplied context bundle {{context_path}} and its original assignment file in full. These are the product brief; repository guidance does not replace them. Preserve the explicit acceptance criteria and cite the request as an upstream source.
++
+
+## gascity/assets/workflows/build-basic/decompose.md  (@@ -1,3 +1,5 @@)
++For this shared-session assignment, use the prepared worktree `<attempt-worktree>` on branch `build/stockc-repaired`. Put `work_dir=<attempt-worktree>` on every original implementation task before creating its convoy. Preserve dependency order by making each later task depend on its predecessor. Record this worktree and branch in the decomposition artifact.
++

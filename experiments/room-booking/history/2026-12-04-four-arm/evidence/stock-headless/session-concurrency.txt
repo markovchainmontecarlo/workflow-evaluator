@@ -1,0 +1,60 @@
+# cwd: <campaign>/evidence/stockh/raw
+# command: echo '## gc session list --state all reports only the mayor session; worker sessions are not retained.'; echo; echo '## method 1: codex rollout intervals (codex-rollout-intervals.tsv footer):'; grep -E '^# role=(gc.implementation-worker|\(all)' codex-rollout-intervals.tsv | cut -c1-2000; echo; echo '## implementation-worker rollout rows:'; grep 'implementation-worker' codex-rollout-intervals.tsv | grep -v '^#' | cut -f1-5; echo; echo '## method 2: bead metadata'; python3 -I session-concurrency.py bd-list-all-ephemeral.json.txt
+# utc: 2026-12-05T05:19:43Z
+
+## gc session list --state all reports only the mayor session; worker sessions are not retained.
+
+## method 1: codex rollout intervals (codex-rollout-intervals.tsv footer):
+# role=(all sessions) sessions=83 max_overlap=8 first_reached_at=2026-12-05T00:20:11Z names=,bd.dog-1,project/gc.design-author-1,project/gc.design-implementation-reviewer-1,project/gc.gap-analyst-1,project/gc.implementation-reviewer-1,project/gc.implementation-worker-1,project/gc.implementation-worker-2,project/gc.implementation-worker-3,project/gc.implementation-worker-4,project/gc.implementation-worker-5,project/gc.implementation-worker-6,project/gc.implementation-worker-7,project/gc.publisher-1,project/gc.requirements-planner-1,project/gc.review-synthesizer-1,project/gc.run-operator-1,project/gc.run-operator-2,project/gc.run-operator-3,project/gc.run-operator-4,project/gc.task-decomposer-1 overlapping_files_at_max=rollout-2026-12-04T19-04-35-01a24384-51fb-7561-b1b6-2d748b07e401.jsonl,rollout-2026-12-04T19-09-21-01a24388-a3e4-7873-9bf1-dc6440649657.jsonl,rollout-2026-12-04T19-18-38-01a24391-2cb7-78a3-ac3f-e28468633b88.jsonl,rollout-2026-12-04T19-18-38-01a24391-2cc0-73a3-a8a1-1044a9873212.jsonl,rollout-2026-12-04T19-18-38-01a24391-2ceb-7ac1-bd11-88b3925586e7.jsonl,rollout-2026-12-04T19-18-52-01a24391-6663-7773-930f-38fd9788eb02.jsonl,rollout-2026-12-04T19-20-11-01a24392-9bab-78b1-8313-0f39ac9859de.jsonl,rollout-2026-12-04T19-20-11-01a24392-9bd9-7f32-89c3-034b4f9d432b.jsonl
+# role=gc.implementation-worker sessions=24 max_overlap=6 first_reached_at=2026-12-05T00:20:11Z names=project/gc.implementation-worker-1,project/gc.implementation-worker-2,project/gc.implementation-worker-3,project/gc.implementation-worker-4,project/gc.implementation-worker-5,project/gc.implementation-worker-6,project/gc.implementation-worker-7 overlapping_files_at_max=rollout-2026-12-04T19-04-35-01a24384-51fb-7561-b1b6-2d748b07e401.jsonl,rollout-2026-12-04T19-09-21-01a24388-a3e4-7873-9bf1-dc6440649657.jsonl,rollout-2026-12-04T19-18-38-01a24391-2cb7-78a3-ac3f-e28468633b88.jsonl,rollout-2026-12-04T19-18-38-01a24391-2ceb-7ac1-bd11-88b3925586e7.jsonl,rollout-2026-12-04T19-20-11-01a24392-9bab-78b1-8313-0f39ac9859de.jsonl,rollout-2026-12-04T19-20-11-01a24392-9bd9-7f32-89c3-034b4f9d432b.jsonl
+
+## implementation-worker rollout rows:
+rollout-2026-12-04T18-40-17-01a2436e-14d8-7052-97c4-99184d47fac3.jsonl	2026-12-04T23:40:17.872Z	2026-12-05T00:03:53.279Z	<arms>/stockh/app	project/gc.implementation-worker-1
+rollout-2026-12-04T18-42-23-01a24370-01cb-7053-ba1e-e318ccb42689.jsonl	2026-12-04T23:42:23.788Z	2026-12-05T00:02:22.441Z	<arms>/stockh/app	project/gc.implementation-worker-2
+rollout-2026-12-04T19-04-35-01a24384-51e9-7470-bd09-ffd740b0c81b.jsonl	2026-12-05T00:04:35.394Z	2026-12-05T00:16:36.173Z	<arms>/stockh/app	project/gc.implementation-worker-2
+rollout-2026-12-04T19-04-35-01a24384-51fb-7561-b1b6-2d748b07e401.jsonl	2026-12-05T00:04:35.400Z	2026-12-05T02:36:34.393Z	<arms>/stockh/app	project/gc.implementation-worker-3
+rollout-2026-12-04T19-09-21-01a24388-a3e4-7873-9bf1-dc6440649657.jsonl	2026-12-05T00:09:21.395Z	2026-12-05T00:40:38.296Z	<arms>/stockh/app	project/gc.implementation-worker-4
+rollout-2026-12-04T19-12-41-01a2438b-ba3b-7da2-85cc-4b38f60971d5.jsonl	2026-12-05T00:12:41.017Z	2026-12-05T00:15:07.622Z	<arms>/stockh/app	project/gc.implementation-worker-1
+rollout-2026-12-04T19-18-38-01a24391-2ceb-7ac1-bd11-88b3925586e7.jsonl	2026-12-05T00:18:38.135Z	2026-12-05T01:40:30.909Z	<arms>/stockh/app	project/gc.implementation-worker-1
+rollout-2026-12-04T19-18-38-01a24391-2cb7-78a3-ac3f-e28468633b88.jsonl	2026-12-05T00:18:38.137Z	2026-12-05T02:35:25.211Z	<arms>/stockh/app	project/gc.implementation-worker-5
+rollout-2026-12-04T19-20-11-01a24392-9bab-78b1-8313-0f39ac9859de.jsonl	2026-12-05T00:20:11.955Z	2026-12-05T00:36:13.899Z	<arms>/stockh/app	project/gc.implementation-worker-2
+rollout-2026-12-04T19-20-11-01a24392-9bd9-7f32-89c3-034b4f9d432b.jsonl	2026-12-05T00:20:11.968Z	2026-12-05T02:15:28.452Z	<arms>/stockh/app	project/gc.implementation-worker-6
+rollout-2026-12-04T19-36-52-01a243a1-d9be-7361-8edc-44c3c025be75.jsonl	2026-12-05T00:36:52.060Z	2026-12-05T02:07:46.862Z	<arms>/stockh/app	project/gc.implementation-worker-7
+rollout-2026-12-04T19-43-08-01a243a7-9a90-7e63-ad26-fb09582014fe.jsonl	2026-12-05T00:43:08.361Z	2026-12-05T01:33:06.419Z	<arms>/stockh/app	project/gc.implementation-worker-2
+rollout-2026-12-04T21-37-45-01a24410-8bcc-70a3-a172-81f2c9c1904e.jsonl	2026-12-05T02:37:45.143Z	2026-12-05T02:38:52.926Z	<arms>/stockh/app	project/gc.implementation-worker-2
+rollout-2026-12-04T21-37-45-01a24410-8cdb-7480-9cdf-60f504b3a647.jsonl	2026-12-05T02:37:45.153Z	2026-12-05T02:38:46.196Z	<arms>/stockh/app	project/gc.implementation-worker-1
+rollout-2026-12-04T21-39-28-01a24412-1ea9-7bd1-bda1-d4dca48fcd75.jsonl	2026-12-05T02:39:28.440Z	2026-12-05T03:14:00.474Z	<arms>/stockh/app	project/gc.implementation-worker-1
+rollout-2026-12-04T21-39-47-01a24412-6991-7a73-945e-3e54d0142e35.jsonl	2026-12-05T02:39:47.156Z	2026-12-05T02:43:20.382Z	<arms>/stockh/app	project/gc.implementation-worker-2
+rollout-2026-12-04T21-40-22-01a24412-eeb8-70a0-a02d-8830efd33451.jsonl	2026-12-05T02:40:22.317Z	2026-12-05T02:47:19.975Z	<arms>/stockh/app	project/gc.implementation-worker-3
+rollout-2026-12-04T21-40-59-01a24413-8003-7ce0-9de2-221850b672a6.jsonl	2026-12-05T02:40:59.670Z	2026-12-05T02:42:06.310Z	<arms>/stockh/app	project/gc.implementation-worker-4
+rollout-2026-12-04T22-12-15-01a24430-2126-7632-aed2-6d6cbc25602d.jsonl	2026-12-05T03:12:15.187Z	2026-12-05T03:26:05.269Z	<arms>/stockh/app	project/gc.implementation-worker-2
+rollout-2026-12-04T22-36-18-01a24446-2a81-7343-89d3-512b978e0357.jsonl	2026-12-05T03:36:18.901Z	2026-12-05T03:43:25.728Z	<arms>/stockh/app	project/gc.implementation-worker-1
+rollout-2026-12-04T23-09-29-01a24464-893d-7c33-8481-7c3deba295fe.jsonl	2026-12-05T04:09:29.276Z	2026-12-05T04:17:24.962Z	<arms>/stockh/app	project/gc.implementation-worker-1
+rollout-2026-12-04T23-27-33-01a24475-14d7-75d3-9944-336436d75634.jsonl	2026-12-05T04:27:33.539Z	2026-12-05T04:30:52.209Z	<arms>/stockh/app	project/gc.implementation-worker-1
+rollout-2026-12-04T23-48-00-01a24487-cf17-7dc0-8055-a1d54e8ddaf3.jsonl	2026-12-05T04:48:00.837Z	2026-12-05T04:50:09.378Z	<arms>/stockh/app	project/gc.implementation-worker-1
+rollout-2026-12-04T23-58-10-01a24491-1d2a-7b33-b1d3-a2ba65fb300e.jsonl	2026-12-05T04:58:10.653Z	2026-12-05T05:04:08.473Z	<arms>/stockh/app	project/gc.implementation-worker-1
+
+## method 2: bead metadata
+claimed_at	closed_at	session_name	id	root	title
+2026-12-04T23:41:02Z	2026-12-05T00:03:39Z	gc__implementation-worker-ci-wisp-kqc6i	pr-if3		do-work
+2026-12-04T23:42:41Z	2026-12-05T00:02:17Z	gc__implementation-worker-ci-wisp-t062t	pr-1p4	pr-if3	Implement owned work
+2026-12-05T00:05:28Z	2026-12-05T02:37:17Z	gc__implementation-worker-ci-wisp-t7wqs	pr-t4h		do-work
+2026-12-05T00:10:37Z	2026-12-05T00:39:19Z	gc__implementation-worker-ci-wisp-r67ix	pr-2w3	pr-pdt	Implement owned work
+2026-12-05T00:19:48Z	2026-12-05T02:34:54Z	gc__implementation-worker-ci-wisp-orpb7	pr-zbi	pr-t4h	Implement owned work
+2026-12-05T00:19:49Z	2026-12-05T01:39:36Z	gc__implementation-worker-ci-wisp-2xzzj	pr-ni6	pr-4qz	Implement owned work
+2026-12-05T00:21:01Z	2026-12-05T02:17:27Z	gc__implementation-worker-ci-wisp-sdvkr	pr-b62		do-work
+2026-12-05T00:38:48Z	2026-12-05T02:07:20Z	gc__implementation-worker-ci-wisp-atyrg	pr-3h9	pr-b62	Implement owned work
+2026-12-05T00:46:30Z	2026-12-05T01:32:26Z	gc__implementation-worker-ci-wisp-ctow6	pr-q4p	pr-5qm	Implement owned work
+2026-12-05T02:39:46Z	2026-12-05T03:13:47Z	gc__implementation-worker-ci-wisp-i1eri	pr-wwt	pr-rz2	Implement owned work
+2026-12-05T02:40:04Z	2026-12-05T02:43:05Z	gc__implementation-worker-ci-wisp-rjy02	pr-kbj	pr-qvd	Implement owned work
+2026-12-05T02:40:48Z	2026-12-05T02:47:04Z	gc__implementation-worker-ci-wisp-uodx9	pr-8so	pr-cg9	Implement owned work
+2026-12-05T03:12:35Z	2026-12-05T03:25:49Z	gc__implementation-worker-ci-wisp-h7pvi	pr-c4n	pr-c1q	Apply starter review findings
+2026-12-05T03:36:52Z	2026-12-05T03:43:07Z	gc__implementation-worker-ci-wisp-krdtl	pr-exp	pr-c1q	Apply starter review findings
+2026-12-05T04:09:58Z	2026-12-05T04:17:19Z	gc__implementation-worker-ci-wisp-amvdy	pr-2j8	pr-c1q	Apply starter review findings
+2026-12-05T04:27:49Z	2026-12-05T04:30:38Z	gc__implementation-worker-ci-wisp-hk64o	pr-8f6	pr-c1q	Apply starter review findings
+2026-12-05T04:48:16Z	2026-12-05T04:49:59Z	gc__implementation-worker-ci-wisp-idv8r	pr-oxe	pr-c1q	Apply starter review findings
+2026-12-05T04:58:23Z	2026-12-05T05:03:55Z	gc__implementation-worker-ci-wisp-6fzdf	pr-8cze	pr-c1q	Apply starter review findings
+distinct sessions: 18 ['gc__implementation-worker-ci-wisp-2xzzj', 'gc__implementation-worker-ci-wisp-6fzdf', 'gc__implementation-worker-ci-wisp-amvdy', 'gc__implementation-worker-ci-wisp-atyrg', 'gc__implementation-worker-ci-wisp-ctow6', 'gc__implementation-worker-ci-wisp-h7pvi', 'gc__implementation-worker-ci-wisp-hk64o', 'gc__implementation-worker-ci-wisp-i1eri', 'gc__implementation-worker-ci-wisp-idv8r', 'gc__implementation-worker-ci-wisp-kqc6i', 'gc__implementation-worker-ci-wisp-krdtl', 'gc__implementation-worker-ci-wisp-orpb7', 'gc__implementation-worker-ci-wisp-r67ix', 'gc__implementation-worker-ci-wisp-rjy02', 'gc__implementation-worker-ci-wisp-sdvkr', 'gc__implementation-worker-ci-wisp-t062t', 'gc__implementation-worker-ci-wisp-t7wqs', 'gc__implementation-worker-ci-wisp-uodx9']
+max concurrent distinct implementation-worker sessions (bead claim->close intervals) = 6 first at 2026-12-05T00:38:48: ['gc__implementation-worker-ci-wisp-2xzzj', 'gc__implementation-worker-ci-wisp-atyrg', 'gc__implementation-worker-ci-wisp-orpb7', 'gc__implementation-worker-ci-wisp-r67ix', 'gc__implementation-worker-ci-wisp-sdvkr', 'gc__implementation-worker-ci-wisp-t7wqs']
+max concurrent claimed implementation-worker beads = 6 first at 2026-12-05T00:38:48: ['pr-2w3', 'pr-3h9', 'pr-b62', 'pr-ni6', 'pr-t4h', 'pr-zbi']
+# exit: 0

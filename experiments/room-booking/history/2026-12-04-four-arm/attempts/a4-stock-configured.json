@@ -1,0 +1,68 @@
+{
+  "id": "a4-stock-configured",
+  "order": 3,
+  "candidate": "stock-build-basic-configured",
+  "kind": "initial",
+  "parent": null,
+  "dispatch": "2026-12-04T18:47:48Z",
+  "terminal": "2026-12-04T21:14:47Z",
+  "timingNotes": [],
+  "native": {
+    "id": "Gas City root pr-xph",
+    "status": "closed",
+    "claim": "gc.outcome=fail; publish: \"finalized build is blocked … no approved source result exists to push or open as a PR\"",
+    "claimsComplete": false
+  },
+  "delivery": {
+    "pr": null,
+    "state": "NONE",
+    "merged": false,
+    "head": null,
+    "remoteMatches": false,
+    "reason": "build_not_publishable: no_approved_source_worktree; remote has only main."
+  },
+  "scored": { "missing": "no-candidate", "reason": "No implementation candidate: only the seed and the pre-dispatch bd-init commit exist." },
+  "tests": { "missing": "no-candidate", "reason": "No implementation candidate." },
+  "acceptance": { "missing": "no-candidate", "reason": "Not scorable: no implementation candidate." },
+  "usage": {
+    "sessions": 44,
+    "input": 17365370,
+    "cachedInput": 15488000,
+    "output": 170431,
+    "reasoning": 92173,
+    "ledger": "evidence/stock-configured/usage-ledger.json",
+    "boundary": "Codex sessions with working directory under the attempt directory, started 18:47Z–21:16Z; none from the later follow-up rig. Includes nine Gas City database-maintenance sessions totalling 2,144,025 tokens."
+  },
+  "peakImplementationWorkers": { "missing": "not-applicable", "reason": "No implementation started." },
+  "peakAllRoles": { "missing": "not-measured", "reason": "Not swept." },
+  "nativeRounds": [
+    { "kind": "starter-review scopes", "count": 6 },
+    { "kind": "decompose attempts", "count": 3 }
+  ],
+  "reviewedCandidate": "No candidate",
+  "recovery": [
+    {
+      "failure": "Requirements step never read the request bead and recorded \"no feature or defect brief\"",
+      "action": "plan and decomposition stayed blocked",
+      "actor": "native",
+      "outcome": "not recovered"
+    },
+    {
+      "failure": "Same-session drain had no worktree (missing_worktree, missing_source_worktree)",
+      "action": "implementation and review failed; publish refused",
+      "actor": "native",
+      "outcome": "not recovered; a separate modified follow-up was later authorized"
+    }
+  ],
+  "interventions": [
+    { "description": "Unattributed Codex hooks.state trust written by 20:53:51Z", "actor": "unknown", "effect": "No block observed; the failure came from the two stock gaps" }
+  ],
+  "provenance": [
+    { "claim": "Molecule, causes and native claim", "source": "evidence/stock-configured/terminal.md:16-55" },
+    { "claim": "Source analysis of both gaps", "source": "evidence/stock-configured/diagnosis.md" },
+    { "claim": "No candidate and no delivery", "source": "evidence/stock-configured/terminal.md:57-68" },
+    { "claim": "Usage", "source": "evidence/stock-configured/usage-ledger.json; evidence/stock-configured/terminal.md:70-78" },
+    { "claim": "Hook trust", "source": "evidence/interventions/codex-hook-trust.md" }
+  ],
+  "corrections": []
+}

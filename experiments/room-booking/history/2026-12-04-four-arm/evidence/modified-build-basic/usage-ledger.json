@@ -1,0 +1,347 @@
+{
+  "source": "evidence/stockc-repaired/raw/usage-collected-20261205.json (sanitized)",
+  "notes": [
+    "Codex sessions starting within native root window, cwd under stockc-repaired; excludes shared City maintenance sessions",
+    "Separate cache writes, tool charges; not actual subscription charges"
+  ],
+  "sessions": [
+    {
+      "file": "rollout-2026-12-04T18-07-00-01a2434f-99a4-74f2-9522-16f2b5e4dacc.jsonl",
+      "start": "2026-12-04T23:07:00.498Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-04T23:08:29.758Z",
+      "input": 399290,
+      "cachedInput": 369792,
+      "output": 3578,
+      "reasoning": 1697,
+      "total": 402868
+    },
+    {
+      "file": "rollout-2026-12-04T18-08-36-01a24351-14d8-7cd2-9f39-7859352030b2.jsonl",
+      "start": "2026-12-04T23:08:36.990Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-04T23:11:25.182Z",
+      "input": 650748,
+      "cachedInput": 580096,
+      "output": 7781,
+      "reasoning": 3238,
+      "total": 658529
+    },
+    {
+      "file": "rollout-2026-12-04T18-11-34-01a24353-cb6c-7a91-a467-64417af26486.jsonl",
+      "start": "2026-12-04T23:11:34.882Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-04T23:15:28.668Z",
+      "input": 1391722,
+      "cachedInput": 1320064,
+      "output": 10194,
+      "reasoning": 4408,
+      "total": 1401916
+    },
+    {
+      "file": "rollout-2026-12-04T18-16-16-01a24358-16cc-72e3-97a9-41c35d4b2ca0.jsonl",
+      "start": "2026-12-04T23:16:16.564Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-04T23:26:32.298Z",
+      "input": 936592,
+      "cachedInput": 871936,
+      "output": 10078,
+      "reasoning": 6006,
+      "total": 946670
+    },
+    {
+      "file": "rollout-2026-12-04T18-26-48-01a24361-bc0e-79d2-9819-0a5a6f8ac3e6.jsonl",
+      "start": "2026-12-04T23:26:48.578Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-04T23:45:17.595Z",
+      "input": 969971,
+      "cachedInput": 894848,
+      "output": 11279,
+      "reasoning": 5514,
+      "total": 981250
+    },
+    {
+      "file": "rollout-2026-12-04T18-45-51-01a24373-2c9d-7f60-abb8-015e99ff99e6.jsonl",
+      "start": "2026-12-04T23:45:51.326Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T00:11:08.709Z",
+      "input": 21752352,
+      "cachedInput": 21562240,
+      "output": 45794,
+      "reasoning": 17820,
+      "total": 21798146
+    },
+    {
+      "file": "rollout-2026-12-04T19-12-31-01a2438b-9064-7a81-93b4-07b690318a3a.jsonl",
+      "start": "2026-12-05T00:12:31.778Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T01:29:05.012Z",
+      "input": 23942205,
+      "cachedInput": 23635456,
+      "output": 55636,
+      "reasoning": 26746,
+      "total": 23997841
+    },
+    {
+      "file": "rollout-2026-12-04T20-29-43-01a243d2-3d21-7960-b45a-834d9456a9fe.jsonl",
+      "start": "2026-12-05T01:29:43.378Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T02:15:35.649Z",
+      "input": 7778968,
+      "cachedInput": 7619072,
+      "output": 27879,
+      "reasoning": 15096,
+      "total": 7806847
+    },
+    {
+      "file": "rollout-2026-12-04T21-16-08-01a243fc-c36c-7de0-a925-365d345cf97e.jsonl",
+      "start": "2026-12-05T02:16:08.552Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T02:40:46.596Z",
+      "input": 13968555,
+      "cachedInput": 13808512,
+      "output": 43648,
+      "reasoning": 18805,
+      "total": 14012203
+    },
+    {
+      "file": "rollout-2026-12-04T21-41-19-01a24413-d0ff-7563-a20e-16a549efe58d.jsonl",
+      "start": "2026-12-05T02:41:19.684Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T03:36:14.263Z",
+      "input": 12444549,
+      "cachedInput": 12283008,
+      "output": 45530,
+      "reasoning": 27735,
+      "total": 12490079
+    },
+    {
+      "file": "rollout-2026-12-04T22-36-55-01a24446-b7f0-7a70-9054-90154da7604e.jsonl",
+      "start": "2026-12-05T03:36:55.687Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T04:13:49.217Z",
+      "input": 17829829,
+      "cachedInput": 17614336,
+      "output": 67882,
+      "reasoning": 40152,
+      "total": 17897711
+    },
+    {
+      "file": "rollout-2026-12-04T23-14-08-01a24468-cd64-7572-aaf5-fb3f3d7c9758.jsonl",
+      "start": "2026-12-05T04:14:08.796Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T04:24:48.057Z",
+      "input": 5284821,
+      "cachedInput": 5152768,
+      "output": 26700,
+      "reasoning": 13403,
+      "total": 5311521
+    },
+    {
+      "file": "rollout-2026-12-04T23-25-25-01a24473-2127-7753-9142-885044048a9f.jsonl",
+      "start": "2026-12-05T04:25:25.696Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T04:40:56.060Z",
+      "input": 9455671,
+      "cachedInput": 9301248,
+      "output": 37496,
+      "reasoning": 13682,
+      "total": 9493167
+    },
+    {
+      "file": "rollout-2026-12-04T23-41-54-01a24482-36ce-7e82-bb9d-85a905d311e3.jsonl",
+      "start": "2026-12-05T04:41:54.304Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T05:13:18.823Z",
+      "input": 12373857,
+      "cachedInput": 12046592,
+      "output": 64632,
+      "reasoning": 26489,
+      "total": 12438489
+    },
+    {
+      "file": "rollout-2026-12-05T00-14-06-01a2449f-b3b7-73e2-b459-335465cc1714.jsonl",
+      "start": "2026-12-05T05:14:06.684Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T05:24:55.479Z",
+      "input": 4696575,
+      "cachedInput": 4556928,
+      "output": 30845,
+      "reasoning": 14196,
+      "total": 4727420
+    },
+    {
+      "file": "rollout-2026-12-05T00-25-51-01a244aa-74b3-7382-ac64-0fd656fcc7ff.jsonl",
+      "start": "2026-12-05T05:25:51.475Z",
+      "cwd": "wt",
+      "lastTokenEvent": "2026-12-05T05:32:58.187Z",
+      "input": 3413601,
+      "cachedInput": 3277184,
+      "output": 17643,
+      "reasoning": 9600,
+      "total": 3431244
+    },
+    {
+      "file": "rollout-2026-12-05T00-33-51-01a244b1-c7ae-7170-9a93-497c56ecdbbd.jsonl",
+      "start": "2026-12-05T05:33:51.460Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T05:42:49.270Z",
+      "input": 2960826,
+      "cachedInput": 2861056,
+      "output": 14964,
+      "reasoning": 8420,
+      "total": 2975790
+    },
+    {
+      "file": "rollout-2026-12-05T00-43-53-01a244ba-f732-7140-80ac-d2f534ae92e2.jsonl",
+      "start": "2026-12-05T05:43:53.501Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T05:48:05.336Z",
+      "input": 1607541,
+      "cachedInput": 1454592,
+      "output": 11806,
+      "reasoning": 6446,
+      "total": 1619347
+    },
+    {
+      "file": "rollout-2026-12-05T00-48-23-01a244bf-1627-7d80-8f44-c363c33eed86.jsonl",
+      "start": "2026-12-05T05:48:23.513Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T05:51:45.371Z",
+      "input": 788803,
+      "cachedInput": 725888,
+      "output": 8043,
+      "reasoning": 3570,
+      "total": 796846
+    },
+    {
+      "file": "rollout-2026-12-05T00-52-25-01a244c2-c5b6-7ea3-a9ea-c53144addb0d.jsonl",
+      "start": "2026-12-05T05:52:25.459Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T05:59:53.510Z",
+      "input": 2128641,
+      "cachedInput": 2029568,
+      "output": 10309,
+      "reasoning": 5571,
+      "total": 2138950
+    },
+    {
+      "file": "rollout-2026-12-05T00-52-26-01a244c2-c74f-7f32-b549-25aa43655533.jsonl",
+      "start": "2026-12-05T05:52:26.123Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T05:57:43.471Z",
+      "input": 1672328,
+      "cachedInput": 1587456,
+      "output": 8702,
+      "reasoning": 4853,
+      "total": 1681030
+    },
+    {
+      "file": "rollout-2026-12-05T00-52-26-01a244c2-c74f-7871-bdd3-eafb2bb17490.jsonl",
+      "start": "2026-12-05T05:52:26.125Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T05:55:39.934Z",
+      "input": 1126334,
+      "cachedInput": 1055104,
+      "output": 7179,
+      "reasoning": 4045,
+      "total": 1133513
+    },
+    {
+      "file": "rollout-2026-12-05T01-00-03-01a244c9-c3e0-7fe2-b8bf-2b6dabe4c697.jsonl",
+      "start": "2026-12-05T06:00:03.412Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T06:01:38.391Z",
+      "input": 439556,
+      "cachedInput": 384768,
+      "output": 3393,
+      "reasoning": 1082,
+      "total": 442949
+    },
+    {
+      "file": "rollout-2026-12-05T01-02-00-01a244cb-8d76-7283-8279-79e260618b96.jsonl",
+      "start": "2026-12-05T06:02:00.592Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T06:15:39.128Z",
+      "input": 4346883,
+      "cachedInput": 4252032,
+      "output": 19657,
+      "reasoning": 9168,
+      "total": 4366540
+    },
+    {
+      "file": "rollout-2026-12-05T01-15-57-01a244d8-5208-7240-b097-4dca6a4e606e.jsonl",
+      "start": "2026-12-05T06:15:57.431Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T06:18:58.905Z",
+      "input": 1351464,
+      "cachedInput": 1263744,
+      "output": 7662,
+      "reasoning": 3390,
+      "total": 1359126
+    },
+    {
+      "file": "rollout-2026-12-05T01-19-07-01a244db-386e-7573-a59e-733fd807a162.jsonl",
+      "start": "2026-12-05T06:19:07.447Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T06:21:19.642Z",
+      "input": 522797,
+      "cachedInput": 461696,
+      "output": 5775,
+      "reasoning": 1467,
+      "total": 528572
+    },
+    {
+      "file": "rollout-2026-12-05T01-22-18-01a244de-2189-7753-87e3-e7512689c3e7.jsonl",
+      "start": "2026-12-05T06:22:18.055Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T06:33:29.635Z",
+      "input": 4344439,
+      "cachedInput": 4211456,
+      "output": 18946,
+      "reasoning": 9070,
+      "total": 4363385
+    },
+    {
+      "file": "rollout-2026-12-05T01-24-55-01a244e0-8875-7713-b2a6-133f009ee39e.jsonl",
+      "start": "2026-12-05T06:24:55.558Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T06:27:59.383Z",
+      "input": 449239,
+      "cachedInput": 403456,
+      "output": 7600,
+      "reasoning": 4783,
+      "total": 456839
+    },
+    {
+      "file": "rollout-2026-12-05T01-28-06-01a244e3-72eb-7cf3-90b9-3c7ac0715516.jsonl",
+      "start": "2026-12-05T06:28:06.670Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T06:29:42.988Z",
+      "input": 428263,
+      "cachedInput": 381952,
+      "output": 3839,
+      "reasoning": 2269,
+      "total": 432102
+    },
+    {
+      "file": "rollout-2026-12-05T01-29-58-01a244e5-258d-74c3-8f5b-84c0e626e3bd.jsonl",
+      "start": "2026-12-05T06:29:58.214Z",
+      "cwd": "app",
+      "lastTokenEvent": "2026-12-05T06:31:53.229Z",
+      "input": 348195,
+      "cachedInput": 315648,
+      "output": 4272,
+      "reasoning": 2201,
+      "total": 352467
+    }
+  ],
+  "totals": {
+    "input": 159804615,
+    "cachedInput": 156282496,
+    "output": 638742,
+    "reasoning": 310922,
+    "total": 160443357,
+    "sessions": 30
+  }
+}

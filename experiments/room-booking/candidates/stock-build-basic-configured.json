@@ -1,0 +1,30 @@
+{
+  "id": "stock-build-basic-configured",
+  "label": "Build Basic, stock configured",
+  "description": "Stock Gas City Build Basic with serial implementation and PR delivery enabled through native settings.",
+  "workflow": "Gas City Build Basic",
+  "source": {
+    "kind": "stock",
+    "repository": "https://github.com/gastownhall/gascity-packs (gascity/ pack; no license)",
+    "revision": "5bf643ca55bd20f080994cc31414ee4596015a0c",
+    "notes": "Pristine upstream pack; settings changed only through native City configuration and dispatch variables."
+  },
+  "modifications": null,
+  "settings": {
+    "interaction_mode": "headless",
+    "drain_policy": "same-session",
+    "review_mode": "agent",
+    "max_iterations": 10,
+    "push": true,
+    "open_pr": true,
+    "implementation session cap": "1 via City [[rigs.patches]] agent=\"implementation-worker\" max_active_sessions=1"
+  },
+  "engine": {
+    "name": "Gas City gc 1.5.1, bd 1.3.4",
+    "provider": "codex-cli 0.158.0"
+  },
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "definedBy": "history/2026-12-04-four-arm/candidates/stock-build-basic-configured.json (same pins, settings, model and effort; no new selection)",
+  "setup": "setup/README.md#gas-city-build-basic"
+}

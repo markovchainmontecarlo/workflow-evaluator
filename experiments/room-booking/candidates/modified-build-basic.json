@@ -1,0 +1,43 @@
+{
+  "id": "modified-build-basic",
+  "label": "Build Basic, modified copy",
+  "description": "A local copy of the stock Build Basic pack with three prompt overrides (request retrieval, repository binding, task ordering); serial implementation and PR delivery. Not stock.",
+  "workflow": "Gas City Build Basic (local modified copy)",
+  "source": {
+    "kind": "modified-copy",
+    "repository": "https://github.com/gastownhall/gascity-packs (gascity/ pack; no license)",
+    "revision": "5bf643ca55bd20f080994cc31414ee4596015a0c",
+    "notes": "215-file campaign-local copy loaded through the native pack mechanism; differs from upstream in three prompt files. It has no separately maintained custom-pack identity."
+  },
+  "modifications": {
+    "patch": "history/2026-12-04-four-arm/candidates/patches/modified-build-basic.patch",
+    "files": [
+      "gascity/assets/workflows/build-base/prepare.md",
+      "gascity/assets/workflows/build-basic/requirements.md",
+      "gascity/assets/workflows/build-basic/decompose.md"
+    ],
+    "purposes": [
+      "Repository binding: record the launcher repository root as the workflow root's gc.work_dir during preparation.",
+      "Request retrieval: make the requirements step read the original request bead and context bundle as the product brief.",
+      "Task ordering: bind every implementation task to one prepared shared worktree and chain the tasks in dependency order."
+    ],
+    "application": "Copy the pinned upstream gascity/ pack into the City, insert each added block at the top of its file, and replace <attempt-worktree> with the attempt's prepared worktree. Load the copy through the City's native pack import."
+  },
+  "settings": {
+    "interaction_mode": "headless",
+    "drain_policy": "same-session",
+    "review_mode": "agent",
+    "max_iterations": 10,
+    "push": true,
+    "open_pr": true,
+    "implementation session cap": 1
+  },
+  "engine": {
+    "name": "Gas City gc 1.5.1, bd 1.3.4",
+    "provider": "codex-cli 0.158.0"
+  },
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "definedBy": "history/2026-12-04-four-arm/candidates/modified-build-basic.json (same pins, settings, model and effort; no new selection)",
+  "setup": "setup/README.md#gas-city-build-basic"
+}

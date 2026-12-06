@@ -1,0 +1,68 @@
+{
+  "id": "a3-stock-headless",
+  "order": 2,
+  "candidate": "stock-build-basic-headless",
+  "kind": "initial",
+  "parent": null,
+  "dispatch": "2026-12-04T18:47:31Z",
+  "terminal": "2026-12-05T05:10:06Z",
+  "timingNotes": [
+    { "label": "Review-synthesizer parked at Codex \"Hooks need review\" dialog, about 19:12Z to 23:30:36Z; elapsed excluding the block is 6h03m59s", "seconds": 15516, "source": "evidence/stock-headless/hook-trust-intervention.md; evidence/report/results.json" }
+  ],
+  "native": {
+    "id": "Gas City root pr-c1q",
+    "status": "closed",
+    "claim": "gc.outcome=fail; publish (disabled) recorded no-op: \"Build result remains blocked per final report\"",
+    "claimsComplete": false
+  },
+  "delivery": {
+    "pr": null,
+    "state": "NONE",
+    "merged": false,
+    "head": null,
+    "remoteMatches": false,
+    "reason": "push and open_pr false by default; publish recorded a no-op; remote has only main."
+  },
+  "scored": { "missing": "no-candidate", "reason": "No integrated committed candidate: nine detached per-item worktrees (seven with commits), none containing the others. No candidate was assembled." },
+  "tests": { "missing": "no-candidate", "reason": "Nothing integrated to run repository tests against." },
+  "acceptance": { "missing": "no-candidate", "reason": "Not scorable: no integrated candidate." },
+  "usage": {
+    "sessions": 83,
+    "input": 217943964,
+    "cachedInput": 211676160,
+    "output": 873460,
+    "reasoning": 445445,
+    "ledger": "evidence/stock-headless/usage-ledger.json",
+    "boundary": "Codex sessions with working directory under the attempt directory within the run window. Includes four Gas City database-maintenance (bd.dog) sessions totalling 1,016,940 tokens."
+  },
+  "peakImplementationWorkers": 6,
+  "peakAllRoles": { "missing": "not-measured", "reason": "Only implementation-worker intervals were swept." },
+  "nativeRounds": [
+    { "kind": "starter-review attempts", "count": 6, "limit": 6 }
+  ],
+  "reviewedCandidate": "No integrated candidate; work split across nine per-item worktrees",
+  "recovery": [
+    {
+      "failure": "Review-synthesizer parked at an interactive hook-review dialog (about 4h18m)",
+      "action": "hook trust entries appeared in the Codex configuration; the attempt resumed at 23:30:36Z",
+      "actor": "unknown",
+      "outcome": "resumed; everything after 23:30Z is post-intervention"
+    },
+    {
+      "failure": "Separate drain left level work in per-item worktrees; frontend item found only the shell; integration never ran; three drain items failed on workflow latch claims",
+      "action": "starter review iterated to its limit of six",
+      "actor": "native",
+      "outcome": "not recovered"
+    }
+  ],
+  "interventions": [
+    { "description": "Unattributed Codex hooks.state trust written 23:06:59Z–23:30:09Z ended a 4h18m block", "actor": "unknown", "effect": "Attempt resumed; possibly the follow-up operator's \"Trust all\" for identical hooks" }
+  ],
+  "provenance": [
+    { "claim": "Terminal record, worktrees and causes", "source": "evidence/stock-headless/terminal.md; evidence/report/COMPARISON.md:65-81" },
+    { "claim": "Hook-trust block and intervention", "source": "evidence/stock-headless/hook-trust-intervention.md; evidence/interventions/codex-hook-trust.md" },
+    { "claim": "Peak of six implementation workers", "source": "evidence/stock-headless/session-concurrency.txt" },
+    { "claim": "Usage and maintenance subtotal", "source": "evidence/stock-headless/usage-ledger.json" }
+  ],
+  "corrections": []
+}

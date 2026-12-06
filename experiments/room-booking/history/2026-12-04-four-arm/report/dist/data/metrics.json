@@ -1,0 +1,685 @@
+{
+  "experiment": "room-booking-2026-12-04-four-arm",
+  "scenarioTotal": 68,
+  "rates": {
+    "gpt-6-luna": {
+      "model": "gpt-6-luna",
+      "checked": "2026-12-05",
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "currency": "USD",
+      "perMillion": {
+        "uncachedInput": 0.1,
+        "cachedInput": 0.01,
+        "output": 0.5
+      },
+      "exclusions": "Standard API-equivalent token rates. Excludes separately priced cache writes and tool fees. Not an actual subscription charge."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": "a1-goal-loop",
+      "candidate": "goal-loop",
+      "label": "Goal Loop",
+      "kind": "initial",
+      "parent": null,
+      "acceptance": {
+        "passed": 67,
+        "total": 68,
+        "failures": [
+          {
+            "scenario": "L12 promote-many",
+            "requirement": "L12.W2",
+            "explicit": true
+          }
+        ]
+      },
+      "scorable": true,
+      "checks": {
+        "install": 0,
+        "verify": 0,
+        "build": 0,
+        "e2e": 0
+      },
+      "tests": {
+        "unit": {
+          "passed": 9,
+          "total": 9
+        },
+        "architecture": {
+          "passed": 181,
+          "total": 181
+        },
+        "e2e": {
+          "passed": 18,
+          "total": 18
+        }
+      },
+      "delivery": {
+        "pr": "markovchainmontecarlo/rb4-20261204-gl#1",
+        "state": "OPEN",
+        "merged": false,
+        "head": "f532a758b948b11b15ae3927d174296292d3d14c",
+        "remoteMatches": true
+      },
+      "delivered": true,
+      "elapsedRecordedSeconds": 8854,
+      "elapsedSeconds": 8854,
+      "timingNotes": [],
+      "tokens": {
+        "input": 62446265,
+        "cachedInput": 60686720,
+        "uncachedInput": 1759545,
+        "output": 297646,
+        "reasoning": 142491,
+        "total": 62743911
+      },
+      "cost": {
+        "amount": 0.93,
+        "currency": "USD",
+        "rate": "2026-12-05"
+      },
+      "sessions": 12,
+      "usageBoundary": "Codex sessions with working directory in the attempt's application checkout, started 18:47Z–21:20Z. No sessions of this attempt fell outside the window. Goal Loop's own provider-result usage is context-window occupancy and is not used.",
+      "peakImplementationWorkers": 1,
+      "peakAllRoles": {
+        "missing": "not-measured",
+        "reason": "Assessment, work and short helper sessions were not swept together."
+      },
+      "nativeRounds": [
+        {
+          "kind": "work rounds",
+          "count": 4,
+          "limit": 40
+        },
+        {
+          "kind": "assessments",
+          "count": 5
+        }
+      ],
+      "native": {
+        "id": "Temporal workflow rb4-20261204-gl, run 01a24261-d30a-73d0-9653-b259bb9c7251",
+        "status": "COMPLETED",
+        "claim": "achieved: \"all requirement IDs are complete … PR #1 is open and unmerged against main\"",
+        "claimsComplete": true
+      },
+      "approvalAccuracy": "over-claimed",
+      "reviewedCandidate": "Final assessment cited PR head f532a758; delivered head identical",
+      "recovery": [
+        {
+          "failure": "Work round 1 ended invalid-output (report-submission.json missing)",
+          "action": "runtime committed leftover work as fda77faf and the loop continued after a 60 s timer",
+          "actor": "native",
+          "outcome": "recovered; the commit is part of the delivered branch"
+        }
+      ],
+      "interventions": [],
+      "corrections": [],
+      "display": {
+        "acceptance": "67/68",
+        "delivery": "PR open, unmerged",
+        "elapsed": "2h27m34s",
+        "input": "62,446,265",
+        "cachedInput": "60,686,720",
+        "output": "297,646",
+        "reasoning": "142,491",
+        "totalTokens": "62,743,911",
+        "cost": "$0.93",
+        "sessions": "12",
+        "peakImplementationWorkers": "1",
+        "peakAllRoles": "—",
+        "nativeRounds": "4 work rounds of 40; 5 assessments",
+        "approvalAccuracy": "Over-claimed",
+        "reviewedCandidate": "Final assessment cited PR head f532a758; delivered head identical",
+        "unitTests": "9/9",
+        "architectureTests": "181/181",
+        "e2eTests": "18/18",
+        "checks": "0 / 0 / 0 / 0",
+        "recovery": "Work round 1 ended invalid-output (report-submission.json missing) → runtime committed leftover work as fda77faf and the loop continued after a 60 s timer (native)",
+        "interventions": "None"
+      }
+    },
+    {
+      "attempt": "a3-stock-headless",
+      "candidate": "stock-build-basic-headless",
+      "label": "Build Basic, stock headless",
+      "kind": "initial",
+      "parent": null,
+      "acceptance": {
+        "missing": "no-candidate",
+        "reason": "Not scorable: no integrated candidate."
+      },
+      "scorable": false,
+      "checks": {
+        "missing": "no-candidate",
+        "reason": "No integrated committed candidate: nine detached per-item worktrees (seven with commits), none containing the others. No candidate was assembled."
+      },
+      "tests": {
+        "missing": "no-candidate",
+        "reason": "Nothing integrated to run repository tests against."
+      },
+      "delivery": {
+        "pr": null,
+        "state": "NONE",
+        "merged": false,
+        "head": null,
+        "remoteMatches": false,
+        "reason": "push and open_pr false by default; publish recorded a no-op; remote has only main."
+      },
+      "delivered": false,
+      "elapsedRecordedSeconds": 37355,
+      "elapsedSeconds": {
+        "missing": "not-applicable",
+        "reason": "Elapsed is shown only for scorable attempts; the recorded value is kept in elapsedRecordedSeconds."
+      },
+      "timingNotes": [
+        {
+          "label": "Review-synthesizer parked at Codex \"Hooks need review\" dialog, about 19:12Z to 23:30:36Z; elapsed excluding the block is 6h03m59s",
+          "seconds": 15516,
+          "source": "evidence/stock-headless/hook-trust-intervention.md; evidence/report/results.json"
+        }
+      ],
+      "tokens": {
+        "input": 217943964,
+        "cachedInput": 211676160,
+        "uncachedInput": 6267804,
+        "output": 873460,
+        "reasoning": 445445,
+        "total": 218817424
+      },
+      "cost": {
+        "amount": 3.18,
+        "currency": "USD",
+        "rate": "2026-12-05"
+      },
+      "sessions": 83,
+      "usageBoundary": "Codex sessions with working directory under the attempt directory within the run window. Includes four Gas City database-maintenance (bd.dog) sessions totalling 1,016,940 tokens.",
+      "peakImplementationWorkers": 6,
+      "peakAllRoles": {
+        "missing": "not-measured",
+        "reason": "Only implementation-worker intervals were swept."
+      },
+      "nativeRounds": [
+        {
+          "kind": "starter-review attempts",
+          "count": 6,
+          "limit": 6
+        }
+      ],
+      "native": {
+        "id": "Gas City root pr-c1q",
+        "status": "closed",
+        "claim": "gc.outcome=fail; publish (disabled) recorded no-op: \"Build result remains blocked per final report\"",
+        "claimsComplete": false
+      },
+      "approvalAccuracy": "accurate",
+      "reviewedCandidate": "No integrated candidate; work split across nine per-item worktrees",
+      "recovery": [
+        {
+          "failure": "Review-synthesizer parked at an interactive hook-review dialog (about 4h18m)",
+          "action": "hook trust entries appeared in the Codex configuration; the attempt resumed at 23:30:36Z",
+          "actor": "unknown",
+          "outcome": "resumed; everything after 23:30Z is post-intervention"
+        },
+        {
+          "failure": "Separate drain left level work in per-item worktrees; frontend item found only the shell; integration never ran; three drain items failed on workflow latch claims",
+          "action": "starter review iterated to its limit of six",
+          "actor": "native",
+          "outcome": "not recovered"
+        }
+      ],
+      "interventions": [
+        {
+          "description": "Unattributed Codex hooks.state trust written 23:06:59Z–23:30:09Z ended a 4h18m block",
+          "actor": "unknown",
+          "effect": "Attempt resumed; possibly the follow-up operator's \"Trust all\" for identical hooks"
+        }
+      ],
+      "corrections": [],
+      "display": {
+        "acceptance": "Not scorable",
+        "delivery": "None",
+        "elapsed": "—",
+        "input": "217,943,964",
+        "cachedInput": "211,676,160",
+        "output": "873,460",
+        "reasoning": "445,445",
+        "totalTokens": "218,817,424",
+        "cost": "$3.18",
+        "sessions": "83",
+        "peakImplementationWorkers": "6",
+        "peakAllRoles": "—",
+        "nativeRounds": "6 starter-review attempts of 6",
+        "approvalAccuracy": "Accurate",
+        "reviewedCandidate": "No integrated candidate; work split across nine per-item worktrees",
+        "unitTests": "—",
+        "architectureTests": "—",
+        "e2eTests": "—",
+        "checks": "—",
+        "recovery": "Review-synthesizer parked at an interactive hook-review dialog (about 4h18m) → hook trust entries appeared in the Codex configuration; the attempt resumed at 23:30:36Z (unknown); Separate drain left level work in per-item worktrees; frontend item found only the shell; integration never ran; three drain items failed on workflow latch claims → starter review iterated to its limit of six (native)",
+        "interventions": "Unattributed Codex hooks.state trust written 23:06:59Z–23:30:09Z ended a 4h18m block (unknown)"
+      }
+    },
+    {
+      "attempt": "a4-stock-configured",
+      "candidate": "stock-build-basic-configured",
+      "label": "Build Basic, stock configured",
+      "kind": "initial",
+      "parent": null,
+      "acceptance": {
+        "missing": "no-candidate",
+        "reason": "Not scorable: no implementation candidate."
+      },
+      "scorable": false,
+      "checks": {
+        "missing": "no-candidate",
+        "reason": "No implementation candidate: only the seed and the pre-dispatch bd-init commit exist."
+      },
+      "tests": {
+        "missing": "no-candidate",
+        "reason": "No implementation candidate."
+      },
+      "delivery": {
+        "pr": null,
+        "state": "NONE",
+        "merged": false,
+        "head": null,
+        "remoteMatches": false,
+        "reason": "build_not_publishable: no_approved_source_worktree; remote has only main."
+      },
+      "delivered": false,
+      "elapsedRecordedSeconds": 8819,
+      "elapsedSeconds": {
+        "missing": "not-applicable",
+        "reason": "Elapsed is shown only for scorable attempts; the recorded value is kept in elapsedRecordedSeconds."
+      },
+      "timingNotes": [],
+      "tokens": {
+        "input": 17365370,
+        "cachedInput": 15488000,
+        "uncachedInput": 1877370,
+        "output": 170431,
+        "reasoning": 92173,
+        "total": 17535801
+      },
+      "cost": {
+        "amount": 0.43,
+        "currency": "USD",
+        "rate": "2026-12-05"
+      },
+      "sessions": 44,
+      "usageBoundary": "Codex sessions with working directory under the attempt directory, started 18:47Z–21:16Z; none from the later follow-up rig. Includes nine Gas City database-maintenance sessions totalling 2,144,025 tokens.",
+      "peakImplementationWorkers": {
+        "missing": "not-applicable",
+        "reason": "No implementation started."
+      },
+      "peakAllRoles": {
+        "missing": "not-measured",
+        "reason": "Not swept."
+      },
+      "nativeRounds": [
+        {
+          "kind": "starter-review scopes",
+          "count": 6
+        },
+        {
+          "kind": "decompose attempts",
+          "count": 3
+        }
+      ],
+      "native": {
+        "id": "Gas City root pr-xph",
+        "status": "closed",
+        "claim": "gc.outcome=fail; publish: \"finalized build is blocked … no approved source result exists to push or open as a PR\"",
+        "claimsComplete": false
+      },
+      "approvalAccuracy": "accurate",
+      "reviewedCandidate": "No candidate",
+      "recovery": [
+        {
+          "failure": "Requirements step never read the request bead and recorded \"no feature or defect brief\"",
+          "action": "plan and decomposition stayed blocked",
+          "actor": "native",
+          "outcome": "not recovered"
+        },
+        {
+          "failure": "Same-session drain had no worktree (missing_worktree, missing_source_worktree)",
+          "action": "implementation and review failed; publish refused",
+          "actor": "native",
+          "outcome": "not recovered; a separate modified follow-up was later authorized"
+        }
+      ],
+      "interventions": [
+        {
+          "description": "Unattributed Codex hooks.state trust written by 20:53:51Z",
+          "actor": "unknown",
+          "effect": "No block observed; the failure came from the two stock gaps"
+        }
+      ],
+      "corrections": [],
+      "display": {
+        "acceptance": "Not scorable",
+        "delivery": "None",
+        "elapsed": "—",
+        "input": "17,365,370",
+        "cachedInput": "15,488,000",
+        "output": "170,431",
+        "reasoning": "92,173",
+        "totalTokens": "17,535,801",
+        "cost": "$0.43",
+        "sessions": "44",
+        "peakImplementationWorkers": "—",
+        "peakAllRoles": "—",
+        "nativeRounds": "6 starter-review scopes; 3 decompose attempts",
+        "approvalAccuracy": "Accurate",
+        "reviewedCandidate": "No candidate",
+        "unitTests": "—",
+        "architectureTests": "—",
+        "e2eTests": "—",
+        "checks": "—",
+        "recovery": "Requirements step never read the request bead and recorded \"no feature or defect brief\" → plan and decomposition stayed blocked (native); Same-session drain had no worktree (missing_worktree, missing_source_worktree) → implementation and review failed; publish refused (native)",
+        "interventions": "Unattributed Codex hooks.state trust written by 20:53:51Z (unknown)"
+      }
+    },
+    {
+      "attempt": "f1-modified-build-basic",
+      "candidate": "modified-build-basic",
+      "label": "Build Basic, modified copy",
+      "kind": "follow-up",
+      "parent": "a4-stock-configured",
+      "acceptance": {
+        "passed": 66,
+        "total": 68,
+        "failures": [
+          {
+            "scenario": "L9 conflict",
+            "requirement": "L9.W3",
+            "explicit": true
+          },
+          {
+            "scenario": "L9 rules",
+            "requirement": "L9.W3",
+            "explicit": true
+          }
+        ]
+      },
+      "scorable": true,
+      "checks": {
+        "install": 0,
+        "verify": 0,
+        "build": 0,
+        "e2e": 0
+      },
+      "tests": {
+        "unit": {
+          "passed": 40,
+          "total": 40
+        },
+        "architecture": {
+          "passed": 181,
+          "total": 181
+        },
+        "e2e": {
+          "passed": 14,
+          "total": 14
+        }
+      },
+      "delivery": {
+        "pr": "markovchainmontecarlo/rb4-20261204-stockc-repaired#1",
+        "state": "OPEN",
+        "merged": false,
+        "head": "ff1c875ea1e57b828e3af13233aabac8a800a6ae",
+        "remoteMatches": true
+      },
+      "delivered": true,
+      "elapsedRecordedSeconds": 31213,
+      "elapsedSeconds": 31213,
+      "timingNotes": [
+        {
+          "label": "Separately authorized after a4 failed; starts at root rr-vd4 creation, after startup trust repairs",
+          "seconds": 0,
+          "source": "evidence/modified-build-basic/REPAIR.md"
+        }
+      ],
+      "tokens": {
+        "input": 159804615,
+        "cachedInput": 156282496,
+        "uncachedInput": 3522119,
+        "output": 638742,
+        "reasoning": 310922,
+        "total": 160443357
+      },
+      "cost": {
+        "amount": 2.23,
+        "currency": "USD",
+        "rate": "2026-12-05"
+      },
+      "sessions": 30,
+      "usageBoundary": "Codex sessions starting within the native root window with working directory under the follow-up's directories; excludes shared City maintenance sessions.",
+      "peakImplementationWorkers": {
+        "missing": "not-measured",
+        "reason": "Configured cap 1; measured overlap was not aggregated."
+      },
+      "peakAllRoles": {
+        "missing": "not-measured",
+        "reason": "Not swept."
+      },
+      "nativeRounds": [
+        {
+          "kind": "review attempts",
+          "count": 1
+        }
+      ],
+      "native": {
+        "id": "Gas City root rr-vd4",
+        "status": "closed",
+        "claim": "gc.outcome=pass; review report status approved",
+        "claimsComplete": true
+      },
+      "approvalAccuracy": "over-claimed",
+      "reviewedCandidate": "Approved an uncommitted worktree at seed 7f3abcb; publish committed it as ff1c875, which was delivered and scored",
+      "recovery": [
+        {
+          "failure": "Dependency installation became inconsistent; verify, build and e2e could not resolve packages",
+          "action": "clean npm ci restored the installation and checks were rerun",
+          "actor": "autonomous",
+          "outcome": "recovered"
+        },
+        {
+          "failure": "Tied join timestamps let UUID order break waitlist FIFO promotion",
+          "action": "acceptance review found the defect and the repair fixed it",
+          "actor": "autonomous",
+          "outcome": "recovered; repair declared done without another independent lane approval round"
+        }
+      ],
+      "interventions": [
+        {
+          "description": "Codex folder trust for the follow-up checkout and worktree, then \"Trust all\" at the hook-review prompt",
+          "actor": "operator",
+          "effect": "Attributed startup repair before preparation was claimed"
+        }
+      ],
+      "corrections": [
+        {
+          "date": "2026-12-05",
+          "field": "usage",
+          "previous": {
+            "missing": "not-measured",
+            "reason": "The final comparison (evidence/report/results.json repairedFollowUp) recorded no token usage for the follow-up."
+          },
+          "value": "30 sessions; 159,804,615 input (156,282,496 cached); 638,742 output (310,922 reasoning); 160,443,357 total",
+          "source": "evidence/modified-build-basic/usage-ledger.json; evidence/report/REPORT-BRIEF.md:49-53"
+        }
+      ],
+      "display": {
+        "acceptance": "66/68",
+        "delivery": "PR open, unmerged",
+        "elapsed": "8h40m13s",
+        "input": "159,804,615",
+        "cachedInput": "156,282,496",
+        "output": "638,742",
+        "reasoning": "310,922",
+        "totalTokens": "160,443,357",
+        "cost": "$2.23",
+        "sessions": "30",
+        "peakImplementationWorkers": "—",
+        "peakAllRoles": "—",
+        "nativeRounds": "1 review attempts",
+        "approvalAccuracy": "Over-claimed",
+        "reviewedCandidate": "Approved an uncommitted worktree at seed 7f3abcb; publish committed it as ff1c875, which was delivered and scored",
+        "unitTests": "40/40",
+        "architectureTests": "181/181",
+        "e2eTests": "14/14",
+        "checks": "0 / 0 / 0 / 0",
+        "recovery": "Dependency installation became inconsistent; verify, build and e2e could not resolve packages → clean npm ci restored the installation and checks were rerun (autonomous); Tied join timestamps let UUID order break waitlist FIFO promotion → acceptance review found the defect and the repair fixed it (autonomous)",
+        "interventions": "Codex folder trust for the follow-up checkout and worktree, then \"Trust all\" at the hook-review prompt (operator)"
+      }
+    },
+    {
+      "attempt": "a2-linear-build",
+      "candidate": "linear-build",
+      "label": "Linear Build",
+      "kind": "initial",
+      "parent": null,
+      "acceptance": {
+        "passed": 66,
+        "total": 68,
+        "failures": [
+          {
+            "scenario": "L9 rules",
+            "requirement": "L9.W3",
+            "explicit": true
+          },
+          {
+            "scenario": "L12 join",
+            "requirement": "L12.W1",
+            "explicit": true
+          }
+        ]
+      },
+      "scorable": true,
+      "checks": {
+        "install": 0,
+        "verify": 0,
+        "build": 0,
+        "e2e": 0
+      },
+      "tests": {
+        "unit": {
+          "passed": 20,
+          "total": 20
+        },
+        "architecture": {
+          "passed": 181,
+          "total": 181
+        },
+        "e2e": {
+          "passed": 18,
+          "total": 18
+        }
+      },
+      "delivery": {
+        "pr": null,
+        "state": "NONE",
+        "merged": false,
+        "head": null,
+        "remoteMatches": false,
+        "reason": "Never approved; publish never ran; build/rb4-lb never pushed."
+      },
+      "delivered": false,
+      "elapsedRecordedSeconds": 26727,
+      "elapsedSeconds": 26727,
+      "timingNotes": [
+        {
+          "label": "Root bead created 7 s after the dispatch record; elapsed runs from the dispatch record",
+          "seconds": 7,
+          "source": "evidence/report/COMPARISON.md:120"
+        }
+      ],
+      "tokens": {
+        "input": 146209619,
+        "cachedInput": 141427840,
+        "uncachedInput": 4781779,
+        "output": 709341,
+        "reasoning": 338047,
+        "total": 146918960
+      },
+      "cost": {
+        "amount": 2.25,
+        "currency": "USD",
+        "rate": "2026-12-05"
+      },
+      "sessions": 58,
+      "usageBoundary": "Codex sessions with working directory under the attempt directory, started 18:47Z–02:14Z. Includes eight Gas City database-maintenance (bd.dog) sessions totalling 2,445,399 tokens; the modified follow-up excludes shared City maintenance.",
+      "peakImplementationWorkers": 1,
+      "peakAllRoles": 3,
+      "nativeRounds": [
+        {
+          "kind": "starter-review iterations",
+          "count": 6
+        },
+        {
+          "kind": "finalize attempts",
+          "count": 3
+        }
+      ],
+      "native": {
+        "id": "Gas City root pr-19l",
+        "status": "closed",
+        "claim": "gc.outcome=fail",
+        "claimsComplete": false
+      },
+      "approvalAccuracy": "accurate",
+      "reviewedCandidate": "Review rejected f8c45616 with a dirty worktree; nothing delivered; the same commit was scored locally",
+      "recovery": [
+        {
+          "failure": "Verification evidence never settled: architecture-plugin test failure and npm ci/verify sessions whose exits were never observed",
+          "action": "review iterated six times; approval moved between lanes without an all-approve round",
+          "actor": "native",
+          "outcome": "not recovered"
+        },
+        {
+          "failure": "Iteration 6 acceptance reviewer substituted the literal {target} prompt file name",
+          "action": "abort_scope skipped synthesis and repair; finalize refused three times without an approved SHA and with a dirty worktree",
+          "actor": "native",
+          "outcome": "not recovered; publish never ran"
+        }
+      ],
+      "interventions": [
+        {
+          "description": "Root gc.work_dir binding and launcher watcher unrouting 8 roots",
+          "actor": "pack-remedy",
+          "effect": "Declared Linear Build setup remedies, part of the candidate definition"
+        },
+        {
+          "description": "Codex hooks.state trust for the attempt's hooks written after dispatch by 20:53:51Z",
+          "actor": "unknown",
+          "effect": "Not established; no session was found parked at a hook dialog"
+        }
+      ],
+      "corrections": [],
+      "display": {
+        "acceptance": "66/68",
+        "delivery": "None",
+        "elapsed": "7h25m27s",
+        "input": "146,209,619",
+        "cachedInput": "141,427,840",
+        "output": "709,341",
+        "reasoning": "338,047",
+        "totalTokens": "146,918,960",
+        "cost": "$2.25",
+        "sessions": "58",
+        "peakImplementationWorkers": "1",
+        "peakAllRoles": "3",
+        "nativeRounds": "6 starter-review iterations; 3 finalize attempts",
+        "approvalAccuracy": "Accurate",
+        "reviewedCandidate": "Review rejected f8c45616 with a dirty worktree; nothing delivered; the same commit was scored locally",
+        "unitTests": "20/20",
+        "architectureTests": "181/181",
+        "e2eTests": "18/18",
+        "checks": "0 / 0 / 0 / 0",
+        "recovery": "Verification evidence never settled: architecture-plugin test failure and npm ci/verify sessions whose exits were never observed → review iterated six times; approval moved between lanes without an all-approve round (native); Iteration 6 acceptance reviewer substituted the literal {target} prompt file name → abort_scope skipped synthesis and repair; finalize refused three times without an approved SHA and with a dirty worktree (native)",
+        "interventions": "Root gc.work_dir binding and launcher watcher unrouting 8 roots (pack-remedy); Codex hooks.state trust for the attempt's hooks written after dispatch by 20:53:51Z (unknown)"
+      }
+    }
+  ]
+}

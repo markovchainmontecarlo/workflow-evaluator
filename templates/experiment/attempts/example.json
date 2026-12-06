@@ -1,0 +1,69 @@
+{
+  "id": "example-1",
+  "order": 1,
+  "candidate": "example",
+  "kind": "initial",
+  "parent": null,
+  "dispatch": "YYYY-MM-DDTHH:MM:SSZ",
+  "terminal": "YYYY-MM-DDTHH:MM:SSZ",
+  "timingNotes": [],
+  "native": {
+    "id": "<native id>",
+    "status": "<status>",
+    "claim": "<claim text>",
+    "claimsComplete": false
+  },
+  "delivery": {
+    "pr": null,
+    "state": "NONE",
+    "merged": false,
+    "head": null,
+    "remoteMatches": false,
+    "reason": "<observed reason>"
+  },
+  "scored": {
+    "missing": "no-candidate",
+    "reason": "<reason>"
+  },
+  "tests": {
+    "missing": "no-candidate",
+    "reason": "<reason>"
+  },
+  "acceptance": {
+    "missing": "no-candidate",
+    "reason": "<reason>"
+  },
+  "usage": {
+    "sessions": 0,
+    "input": 0,
+    "cachedInput": 0,
+    "output": 0,
+    "reasoning": 0,
+    "ledger": "evidence/<attempt>/usage-ledger.json",
+    "boundary": "<selection>"
+  },
+  "peakImplementationWorkers": {
+    "missing": "not-measured",
+    "reason": "<reason>"
+  },
+  "peakAllRoles": {
+    "missing": "not-measured",
+    "reason": "<reason>"
+  },
+  "nativeRounds": [
+    {
+      "kind": "<round kind>",
+      "count": 0
+    }
+  ],
+  "reviewedCandidate": "<what was approved versus delivered>",
+  "recovery": [],
+  "interventions": [],
+  "provenance": [
+    {
+      "claim": "<claim>",
+      "source": "evidence/<file>"
+    }
+  ],
+  "corrections": []
+}

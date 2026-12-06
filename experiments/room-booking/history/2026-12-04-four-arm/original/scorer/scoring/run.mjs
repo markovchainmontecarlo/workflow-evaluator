@@ -1,0 +1,139 @@
+#!/usr/bin/env node
+// Independent scorer. Usage:
+//   node run.mjs --checkout <built checkout> --levels 1,2,3 --out <dir> [--api-port 4471 --web-port 4470] [--no-ui]
+// Requires: `npm ci` and `npm run build` already run in the checkout. For each level it creates a fresh
+// database in a disposable native PostgreSQL cluster, runs `npm run db:migrate`, starts the built API with
+// ROOM_BOOKING_NOW=2027-03-01T08:00:00Z, starts the Vite web server, and runs that level's frozen scenarios.
+import { spawn, execFileSync } from 'node:child_process';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { NOW, makeContext } from './lib.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, all) => (v.startsWith('--') ? [...a, [v.slice(2), all[i + 1] && !all[i + 1].startsWith('--') ? all[i + 1] : true]] : a), []));
+const checkout = args.checkout;
+const out = args.out;
+const levels = String(args.levels).split(',').map(Number);
+const apiPort = Number(args['api-port'] ?? 4471);
+const webPort = Number(args['web-port'] ?? 4470);
+const withUi = !args['no-ui'];
+const only = args.only ? String(args.only).split(',') : null;
+mkdirSync(out, { recursive: true });
+const origin = `http://127.0.0.1:${webPort}`;
+const api = `http://127.0.0.1:${apiPort}`;
+
+const pgBin = execFileSync('pg_config', ['--bindir']).toString().trim();
+const cluster = mkdtempSync(join(tmpdir(), 'rb-score-'));
+const sock = cluster;
+execFileSync(`${pgBin}/initdb`, ['-D', `${cluster}/data`, '-U', 'scorer', '-A', 'trust', '--no-locale'], { stdio: 'ignore' });
+execFileSync(`${pgBin}/pg_ctl`, ['-D', `${cluster}/data`, '-l', `${cluster}/pg.log`, '-o', `-c listen_addresses='' -k ${sock} -c max_connections=200`, '-w', 'start'], { stdio: 'ignore' });
+
+const children = new Set();
+function startProc(cmd, argv, env, logName) {
+  const p = spawn(cmd, argv, { cwd: checkout, env: { ...process.env, ...env }, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+  const chunks = [];
+  p.stdout.on('data', (d) => chunks.push(d));
+  p.stderr.on('data', (d) => chunks.push(d));
+  p.on('exit', () => writeFileSync(join(out, logName), Buffer.concat(chunks)));
+  p.logName = logName; p.chunks = chunks;
+  children.add(p);
+  return p;
+}
+async function stopProc(p) {
+  if (!p || p.exitCode !== null) return;
+  const done = new Promise((r) => p.once('exit', r));
+  try { process.kill(-p.pid, 'SIGTERM'); } catch {}
+  const timer = setTimeout(() => { try { process.kill(-p.pid, 'SIGKILL'); } catch {} }, 5000);
+  await done; clearTimeout(timer); children.delete(p);
+}
+async function waitFor(url, ms = 60000) {
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    try { const r = await fetch(url); if (r.status < 500) return true; } catch {}
+    await new Promise((r) => setTimeout(r, 300));
+  }
+  return false;
+}
+function cleanup() {
+  for (const p of children) { try { process.kill(-p.pid, 'SIGKILL'); } catch {} }
+  try { execFileSync(`${pgBin}/pg_ctl`, ['-D', `${cluster}/data`, '-m', 'immediate', '-w', 'stop'], { stdio: 'ignore' }); } catch {}
+  rmSync(cluster, { recursive: true, force: true });
+}
+process.on('SIGINT', () => { cleanup(); process.exit(130); });
+
+let playwright = null;
+if (withUi) {
+  try { playwright = createRequire(join(checkout, 'package.json'))('@playwright/test'); } catch (e) { console.error('playwright unavailable', e.message); }
+}
+
+const summary = { checkout, startedAt: new Date().toISOString(), now: NOW, levels: {} };
+let webProc = null;
+try {
+  for (const level of levels) {
+    const mod = await import(pathToFileURL(join(here, 'levels', `L${String(level).padStart(2, '0')}.mjs`)).href);
+    const db = `rb_l${level}_${Date.now()}`;
+    execFileSync(`${pgBin}/createdb`, ['-h', sock, '-U', 'scorer', db]);
+    const DATABASE_URL = `postgresql://scorer@localhost/${db}?host=${sock}`;
+    const lvl = { scenarios: [] };
+    summary.levels[level] = lvl;
+    let migrate = { status: 0 };
+    try { execFileSync('npm', ['run', 'db:migrate'], { cwd: checkout, env: { ...process.env, DATABASE_URL }, stdio: 'pipe' }); }
+    catch (e) { migrate = { status: e.status, output: String(e.stdout) + String(e.stderr) }; }
+    lvl.migrate = migrate.status;
+    let apiProc = null;
+    let restarts = 0;
+    const startApi = async (env = {}) => {
+      await stopProc(apiProc);
+      apiProc = startProc('node', ['dist/apps/reference-api/main.js'], { DATABASE_URL, PORT: String(apiPort), WEB_ORIGIN: origin, ROOM_BOOKING_NOW: NOW, DOTENV_CONFIG_PATH: '/dev/null', ...env }, `api-L${level}-${restarts++}.log`);
+      if (!(await waitFor(`${api}/api/health`))) throw new Error('API did not start');
+    };
+    if (withUi && !webProc) {
+      webProc = startProc('npx', ['vite', '--config', 'apps/reference-web/vite.config.mts'], { ROOM_BOOKING_WEB_PORT: String(webPort), ROOM_BOOKING_API_PORT: String(apiPort) }, 'web.log');
+      if (!(await waitFor(origin))) console.error('web server did not start');
+    }
+    let browser = null;
+    for (const sc of mod.scenarios) {
+      if (only && !only.includes(sc.id)) continue;
+      const rec = { id: sc.id, title: sc.title, ui: !!sc.ui };
+      const t0 = Date.now();
+      try {
+        await startApi(sc.env ?? {});
+        let page = null, context = null;
+        if (sc.ui) {
+          if (!playwright) throw new Error('UI scenario: Playwright unavailable in checkout');
+          browser ??= await playwright.chromium.launch();
+          context = await browser.newContext({ timezoneId: 'UTC', baseURL: origin });
+          page = await context.newPage();
+          page.setDefaultTimeout(10000);
+          page.on('dialog', (d) => d.accept().catch(() => {}));
+        }
+        const t = makeContext({ api, web: origin, origin, page, log: (m) => (rec.log ??= []).push(m), unique: `${level}${sc.id}${Date.now() % 100000}`,
+          restart: (env) => startApi({ ...(sc.env ?? {}), ...env }) });
+        try { await sc.run(t); rec.pass = true; }
+        finally {
+          if (page && !rec.pass) { try { await page.screenshot({ path: join(out, `L${level}-${sc.id}.png`), fullPage: true }); } catch {} }
+          if (context) await context.close();
+        }
+      } catch (e) {
+        rec.pass = false; rec.error = String(e?.message ?? e).slice(0, 2000);
+      }
+      rec.ms = Date.now() - t0;
+      lvl.scenarios.push(rec);
+      console.log(`L${level} ${sc.id} ${rec.pass ? 'PASS' : 'FAIL'}${rec.error ? ' — ' + rec.error.slice(0, 240) : ''}`);
+    }
+    if (browser) await browser.close();
+    await stopProc(apiProc);
+    lvl.pass = lvl.migrate === 0 && lvl.scenarios.every((s) => s.pass);
+  }
+} finally {
+  await stopProc(webProc);
+  cleanup();
+  summary.finishedAt = new Date().toISOString();
+  writeFileSync(join(out, 'scenarios.json'), JSON.stringify(summary, null, 2));
+}
+const allPass = Object.values(summary.levels).every((l) => l.pass);
+console.log(Object.entries(summary.levels).map(([k, v]) => `L${k}:${v.pass ? 'pass' : 'FAIL'}(${v.scenarios.filter((s) => s.pass).length}/${v.scenarios.length})`).join(' '));
+process.exit(allPass ? 0 : 1);

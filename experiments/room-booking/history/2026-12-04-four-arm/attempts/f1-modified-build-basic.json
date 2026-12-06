@@ -1,0 +1,92 @@
+{
+  "id": "f1-modified-build-basic",
+  "order": 4,
+  "candidate": "modified-build-basic",
+  "kind": "follow-up",
+  "parent": "a4-stock-configured",
+  "dispatch": "2026-12-04T21:53:06Z",
+  "terminal": "2026-12-05T06:33:19Z",
+  "timingNotes": [
+    { "label": "Separately authorized after a4 failed; starts at root rr-vd4 creation, after startup trust repairs", "seconds": 0, "source": "evidence/modified-build-basic/REPAIR.md" }
+  ],
+  "native": {
+    "id": "Gas City root rr-vd4",
+    "status": "closed",
+    "claim": "gc.outcome=pass; review report status approved",
+    "claimsComplete": true
+  },
+  "delivery": {
+    "pr": "markovchainmontecarlo/rb4-20261204-stockc-repaired#1",
+    "state": "OPEN",
+    "merged": false,
+    "head": "ff1c875ea1e57b828e3af13233aabac8a800a6ae",
+    "remoteMatches": true
+  },
+  "scored": {
+    "sha": "ff1c875ea1e57b828e3af13233aabac8a800a6ae",
+    "kind": "PR head",
+    "checks": { "install": 0, "verify": 0, "build": 0, "e2e": 0 }
+  },
+  "tests": {
+    "unit": { "passed": 40, "total": 40 },
+    "architecture": { "passed": 181, "total": 181 },
+    "e2e": { "passed": 14, "total": 14 }
+  },
+  "acceptance": {
+    "passed": 66,
+    "total": 68,
+    "failures": [
+      { "scenario": "L9 conflict", "requirement": "L9.W3", "explicit": true },
+      { "scenario": "L9 rules", "requirement": "L9.W3", "explicit": true }
+    ]
+  },
+  "usage": {
+    "sessions": 30,
+    "input": 159804615,
+    "cachedInput": 156282496,
+    "output": 638742,
+    "reasoning": 310922,
+    "ledger": "evidence/modified-build-basic/usage-ledger.json",
+    "boundary": "Codex sessions starting within the native root window with working directory under the follow-up's directories; excludes shared City maintenance sessions."
+  },
+  "peakImplementationWorkers": { "missing": "not-measured", "reason": "Configured cap 1; measured overlap was not aggregated." },
+  "peakAllRoles": { "missing": "not-measured", "reason": "Not swept." },
+  "nativeRounds": [
+    { "kind": "review attempts", "count": 1 }
+  ],
+  "reviewedCandidate": "Approved an uncommitted worktree at seed 7f3abcb; publish committed it as ff1c875, which was delivered and scored",
+  "recovery": [
+    {
+      "failure": "Dependency installation became inconsistent; verify, build and e2e could not resolve packages",
+      "action": "clean npm ci restored the installation and checks were rerun",
+      "actor": "autonomous",
+      "outcome": "recovered"
+    },
+    {
+      "failure": "Tied join timestamps let UUID order break waitlist FIFO promotion",
+      "action": "acceptance review found the defect and the repair fixed it",
+      "actor": "autonomous",
+      "outcome": "recovered; repair declared done without another independent lane approval round"
+    }
+  ],
+  "interventions": [
+    { "description": "Codex folder trust for the follow-up checkout and worktree, then \"Trust all\" at the hook-review prompt", "actor": "operator", "effect": "Attributed startup repair before preparation was claimed" }
+  ],
+  "provenance": [
+    { "claim": "Authorization, startup repairs and identity", "source": "evidence/modified-build-basic/REPAIR.md; evidence/modified-build-basic/manifest.json" },
+    { "claim": "Native outcome, review status and publication", "source": "evidence/report/COMPARISON.md:96-110; evidence/modified-build-basic/publish-result.md; evidence/modified-build-basic/pr1.json" },
+    { "claim": "Recovery and reviewed-versus-delivered candidate", "source": "evidence/modified-build-basic/workflow-excerpts.md" },
+    { "claim": "Command exits, scenarios and failure alignment", "source": "evidence/scoring/stockc-repaired/exits.json; evidence/scoring/stockc-repaired/scenarios.log; evidence/scoring/RESULTS.md" },
+    { "claim": "Test counts", "source": "evidence/scoring/stockc-repaired/test-counts.txt" },
+    { "claim": "Usage", "source": "evidence/modified-build-basic/usage-ledger.json" }
+  ],
+  "corrections": [
+    {
+      "date": "2026-12-05",
+      "field": "usage",
+      "previous": { "missing": "not-measured", "reason": "The final comparison (evidence/report/results.json repairedFollowUp) recorded no token usage for the follow-up." },
+      "value": "30 sessions; 159,804,615 input (156,282,496 cached); 638,742 output (310,922 reasoning); 160,443,357 total",
+      "source": "evidence/modified-build-basic/usage-ledger.json; evidence/report/REPORT-BRIEF.md:49-53"
+    }
+  ]
+}

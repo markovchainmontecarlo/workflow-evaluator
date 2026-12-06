@@ -1,0 +1,116 @@
+{
+  "campaign": "room-booking-four-arm-20261204",
+  "common": {
+    "model": "gpt-6-luna",
+    "effort": "high",
+    "seed": "7f3abcb5e7f8db48f35b0878cdbfca7b0364a4d3",
+    "briefSha256": "dd95ad7dd51bcb0775442a85e8c027764819d0311abe8b9792ebc744a274e90b",
+    "elapsedCutoffHours": 24
+  },
+  "sources": {
+    "goalLoop": "c974865c70d81f4baa34072d42023bc66b1c2405",
+    "linearBuild": "7081a7e8e05fae92822eff81d76879abe76bad59",
+    "upstream": "5bf643ca55bd20f080994cc31414ee4596015a0c",
+    "gc": "1.5.1",
+    "gcTag": "4f698fe2a7eefae49e545c5e38189f1b63fb9b39",
+    "coreBd": "2e643dc2eb5ff84d9853ecaa6961a87a8e4043ae",
+    "codexCli": "0.158.0",
+    "goalLoopCodex": "0.160.1 via codex-acp 2.2.2"
+  },
+  "arms": {
+    "gl": {
+      "repo": "markovchainmontecarlo/rb4-20261204-gl",
+      "dir": "<arms>/gl",
+      "goalSha256": "6bc80c6383d5d31a7e8a13b771ec8bc023f4dc4771863507c2848caf95920bdc",
+      "bounds": {
+        "workRounds": 40,
+        "turnTimeoutMs": 7200000,
+        "assessAfterLastWork": true
+      },
+      "sessions": {
+        "assess": "continuing",
+        "work": "fresh"
+      },
+      "ports": [
+        4900,
+        4901
+      ],
+      "publication": "authorized (brief Delivery)"
+    },
+    "lb": {
+      "repo": "markovchainmontecarlo/rb4-20261204-lb",
+      "dir": "<arms>/lb",
+      "bead": "pr-7xw",
+      "vars": {
+        "interaction_mode": "headless",
+        "drain_policy": "same-session",
+        "review_mode": "agent",
+        "max_iterations": "10",
+        "push": "true",
+        "open_pr": "true"
+      },
+      "cap": 1,
+      "remedies": [
+        "city-local work_query",
+        "watcher",
+        "claim-wait fragment",
+        "work_dir/baseline binding",
+        "root gc.work_dir"
+      ],
+      "supervisorPort": 8910,
+      "ports": [
+        4910,
+        4911
+      ]
+    },
+    "stockh": {
+      "repo": "markovchainmontecarlo/rb4-20261204-stockh",
+      "dir": "<arms>/stockh",
+      "bead": "pr-44v",
+      "vars": {
+        "interaction_mode": "headless"
+      },
+      "resolvedDefaults": {
+        "drain_policy": "separate",
+        "review_mode": "agent",
+        "max_iterations": "10",
+        "push": "false",
+        "open_pr": "false"
+      },
+      "cap": null,
+      "supervisorPort": 8920,
+      "ports": [
+        4920,
+        4921
+      ]
+    },
+    "stockc": {
+      "repo": "markovchainmontecarlo/rb4-20261204-stockc",
+      "dir": "<arms>/stockc",
+      "bead": "pr-oqn",
+      "vars": {
+        "interaction_mode": "headless",
+        "drain_policy": "same-session",
+        "review_mode": "agent",
+        "max_iterations": "10",
+        "push": "true",
+        "open_pr": "true"
+      },
+      "cap": 1,
+      "capMechanism": "city.toml [[rigs.patches]] agent=implementation-worker max_active_sessions=1",
+      "supervisorPort": 8930,
+      "ports": [
+        4930,
+        4931
+      ]
+    }
+  },
+  "scorerPorts": {
+    "positive": 4700,
+    "negative": 4720,
+    "gl": 4740,
+    "lb": 4760,
+    "stockh": 4780,
+    "stockc": 4800
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "example",
+  "label": "<Reader-facing label>",
+  "description": "<One sentence>",
+  "workflow": "<Product or pack>",
+  "source": {
+    "kind": "stock",
+    "repository": "<url>",
+    "revision": "<sha>",
+    "notes": ""
+  },
+  "modifications": null,
+  "settings": {
+    "<native-setting>": "<value>"
+  },
+  "engine": {
+    "name": "<runtime and version>",
+    "provider": "<provider binary and version>"
+  },
+  "model": "<model>",
+  "effort": "<effort>"
+}

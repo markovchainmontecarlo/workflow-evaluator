@@ -1,0 +1,12 @@
+{
+  "model": "gpt-6-luna",
+  "checked": "2026-12-05",
+  "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+  "currency": "USD",
+  "perMillion": {
+    "uncachedInput": 0.10,
+    "cachedInput": 0.01,
+    "output": 0.50
+  },
+  "exclusions": "Standard API-equivalent token rates. Excludes separately priced cache writes and tool fees. Not an actual subscription charge."
+}

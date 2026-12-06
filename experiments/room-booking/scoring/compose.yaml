@@ -1,0 +1,17 @@
+# Scorer-owned PostgreSQL for acceptance scenarios. score-head.sh starts it under a unique
+# Compose project per scoring run, so scenario databases never touch a contestant's services.
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: scorer
+      POSTGRES_PASSWORD: local-scorer-only
+      POSTGRES_DB: postgres
+    ports: ['127.0.0.1:${SCORER_PG_PORT:?set SCORER_PG_PORT}:5432']
+    command: ['postgres', '-c', 'max_connections=200']
+    tmpfs: ['/var/lib/postgresql']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U scorer -d postgres']
+      interval: 2s
+      timeout: 3s
+      retries: 30

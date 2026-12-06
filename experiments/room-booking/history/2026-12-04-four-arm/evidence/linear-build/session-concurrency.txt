@@ -1,0 +1,65 @@
+# cwd: /tmp
+# command: echo '## gc session list --state all reports only the mayor session (ephemeral worker sessions are not retained); intervals therefore come from codex rollouts (codex-rollout-intervals.tsv, produced by codex-rollouts.py intervals).'; echo; echo '## implementation-worker and unidentified rollout intervals [start, last_event_ts]:'; grep -E 'implementation-worker|unidentified' <campaign>/evidence/lb/raw/codex-rollout-intervals.tsv | grep -v '^#' | cut -f1-5; echo; echo '## sweep result per role (from codex-rollout-intervals.tsv footer):'; grep '^# role=' <campaign>/evidence/lb/raw/codex-rollout-intervals.tsv | cut -c1-400; echo; echo '## cross-check from bead metadata: gc.session_name, gc.claimed_at, closed_at for beads whose session name contains implementation-worker (source bd-list-all-ephemeral.json.txt)'; sed -n '5,$p' <campaign>/evidence/lb/raw/bd-list-all-ephemeral.json.txt | grep -v '^# exit' | python3 -I -c 'import json,sys
+d=json.load(sys.stdin)
+rows=[(b["metadata"].get("gc.claimed_at",""),b.get("closed_at",""),b["metadata"].get("gc.session_name"),b["id"],b["title"][:50]) for b in d if "implementation-worker" in str(b["metadata"].get("gc.session_name",""))]
+rows.sort()
+[print(*r,sep=chr(9)) for r in rows]
+print("distinct implementation-worker session names:",sorted({r[2] for r in rows}))'
+# utc: 2026-12-05T04:13:14Z
+
+## gc session list --state all reports only the mayor session (ephemeral worker sessions are not retained); intervals therefore come from codex rollouts (codex-rollout-intervals.tsv, produced by codex-rollouts.py intervals).
+
+## implementation-worker and unidentified rollout intervals [start, last_event_ts]:
+rollout-2026-12-04T14-06-51-01a24273-bff0-7fb1-9630-ed94ffca1660.jsonl	2026-12-04T19:06:51.765Z	2026-12-04T19:09:46.984Z	<arms>/lb/city/.gc/agents/bd.dog-1	
+rollout-2026-12-04T14-33-41-01a2428c-41eb-7df1-b9fa-d5c7f330be1c.jsonl	2026-12-04T19:33:41.118Z	2026-12-04T20:02:36.659Z	<arms>/lb/app	project/gc.implementation-worker
+rollout-2026-12-04T15-04-46-01a242a8-c0a5-7230-b3e5-854696c7c31a.jsonl	2026-12-04T20:04:46.220Z	2026-12-04T20:26:01.847Z	<arms>/lb/app	
+rollout-2026-12-04T15-53-54-01a242d5-be50-7f62-afc3-6207ec10ba1e.jsonl	2026-12-04T20:53:54.059Z	2026-12-04T21:01:20.473Z	<arms>/lb/wt	project/gc.implementation-worker
+rollout-2026-12-04T16-02-25-01a242dd-8b0d-7482-9122-ec3e7a356f15.jsonl	2026-12-04T21:02:25.120Z	2026-12-04T21:36:02.689Z	<arms>/lb/app	project/gc.implementation-worker
+rollout-2026-12-04T16-36-16-01a242fc-8af3-7c03-ade0-b419bc696f22.jsonl	2026-12-04T21:36:16.676Z	2026-12-04T21:52:12.779Z	<arms>/lb/app	project/gc.implementation-worker
+rollout-2026-12-04T16-52-51-01a2430b-b99f-7b40-adca-d75765519ebe.jsonl	2026-12-04T21:52:51.718Z	2026-12-04T22:00:57.662Z	<arms>/lb/app	project/gc.implementation-worker
+rollout-2026-12-04T17-01-28-01a24313-99a2-7c03-85c9-b196341d2e1f.jsonl	2026-12-04T22:01:28.079Z	2026-12-04T22:19:28.018Z	<arms>/lb/app	project/gc.implementation-worker
+rollout-2026-12-04T17-21-57-01a24326-5d24-7d90-bd3e-1b19c4cb2910.jsonl	2026-12-04T22:21:57.786Z	2026-12-04T22:52:22.238Z	<arms>/lb/app	project/gc.implementation-worker
+rollout-2026-12-04T18-12-11-01a24354-593c-76e2-b0f0-20819e5ea906.jsonl	2026-12-04T23:12:11.114Z	2026-12-04T23:26:49.868Z	<arms>/lb/app	project/gc.implementation-worker
+rollout-2026-12-04T18-39-44-01a2436d-92a2-7890-9f9f-0861a9d719b0.jsonl	2026-12-04T23:39:44.466Z	2026-12-04T23:47:39.480Z	<arms>/lb/app	project/gc.implementation-worker
+rollout-2026-12-04T18-59-07-01a2437f-53ac-7052-9d80-3b0d379f5058.jsonl	2026-12-04T23:59:07.864Z	2026-12-05T00:08:41.042Z	<arms>/lb/app	project/gc.implementation-worker
+rollout-2026-12-04T19-34-15-01a2439f-7ac7-74d2-9069-28486240dda9.jsonl	2026-12-05T00:34:15.027Z	2026-12-05T00:50:23.761Z	<arms>/lb/app	project/gc.implementation-worker
+rollout-2026-12-04T20-10-03-01a243c0-3ed3-7562-b49d-a4eb17a7c600.jsonl	2026-12-05T01:10:03.103Z	2026-12-05T01:27:43.326Z	<arms>/lb/app	project/gc.implementation-worker
+
+## sweep result per role (from codex-rollout-intervals.tsv footer):
+# role=(all sessions) sessions=58 max_overlap=3 first_reached_at=2026-12-04T23:00:22Z names=,bd.dog-1,project/gc.design-author-1,project/gc.design-implementation-reviewer-1,project/gc.gap-analyst-1,project/gc.implementation-reviewer-1,project/gc.implementation-worker,project/gc.requirements-planner-1,project/gc.review-synthesizer-1,project/gc.run-operator-1,project/gc.run-operator-2,project/gc.tas
+# role=(unidentified) sessions=2 max_overlap=1 first_reached_at=2026-12-04T19:06:51Z names= overlapping_files_at_max=rollout-2026-12-04T14-06-51-01a24273-bff0-7fb1-9630-ed94ffca1660.jsonl
+# role=bd.dog sessions=7 max_overlap=1 first_reached_at=2026-12-04T19:03:09Z names=bd.dog-1 overlapping_files_at_max=rollout-2026-12-04T14-03-09-01a24270-5c5b-7792-8952-f83f341bc2c1.jsonl
+# role=gc.design-author sessions=1 max_overlap=1 first_reached_at=2026-12-04T19:06:06Z names=project/gc.design-author-1 overlapping_files_at_max=rollout-2026-12-04T14-06-06-01a24273-0a87-7472-bf8d-8bd6c43241f1.jsonl
+# role=gc.design-implementation-reviewer sessions=6 max_overlap=1 first_reached_at=2026-12-04T23:00:22Z names=project/gc.design-implementation-reviewer-1 overlapping_files_at_max=rollout-2026-12-04T18-00-22-01a24349-88d8-7190-ad7e-3b16ce030725.jsonl
+# role=gc.gap-analyst sessions=6 max_overlap=1 first_reached_at=2026-12-04T23:00:22Z names=project/gc.gap-analyst-1 overlapping_files_at_max=rollout-2026-12-04T18-00-22-01a24349-88ee-70e2-a99b-6287e6da2563.jsonl
+# role=gc.implementation-reviewer sessions=6 max_overlap=1 first_reached_at=2026-12-04T23:00:22Z names=project/gc.implementation-reviewer-1 overlapping_files_at_max=rollout-2026-12-04T18-00-22-01a24349-895c-7de2-86bc-831b0e26a1ae.jsonl
+# role=gc.implementation-worker sessions=12 max_overlap=1 first_reached_at=2026-12-04T19:33:41Z names=project/gc.implementation-worker overlapping_files_at_max=rollout-2026-12-04T14-33-41-01a2428c-41eb-7df1-b9fa-d5c7f330be1c.jsonl
+# role=gc.requirements-planner sessions=1 max_overlap=1 first_reached_at=2026-12-04T19:00:10Z names=project/gc.requirements-planner-1 overlapping_files_at_max=rollout-2026-12-04T14-00-10-01a2426d-9b4f-7bc0-bd3a-ab1c4ccf7425.jsonl
+# role=gc.review-synthesizer sessions=6 max_overlap=1 first_reached_at=2026-12-04T19:14:10Z names=project/gc.review-synthesizer-1 overlapping_files_at_max=rollout-2026-12-04T14-14-10-01a2427a-69a6-7ee2-9b0b-2d22454f1f0c.jsonl
+# role=gc.run-operator sessions=10 max_overlap=1 first_reached_at=2026-12-04T18:50:19Z names=project/gc.run-operator-1,project/gc.run-operator-2 overlapping_files_at_max=rollout-2026-12-04T13-50-19-01a24264-99cf-7d22-99bc-8d50a61d2b65.jsonl
+# role=gc.task-decomposer sessions=1 max_overlap=1 first_reached_at=2026-12-04T19:21:28Z names=project/gc.task-decomposer-1 overlapping_files_at_max=rollout-2026-12-04T14-21-28-01a24281-088c-79a0-b669-84a23dc64d25.jsonl
+
+## cross-check from bead metadata: gc.session_name, gc.claimed_at, closed_at for beads whose session name contains implementation-worker (source bd-list-all-ephemeral.json.txt)
+	2026-12-04T20:02:06Z	gc__implementation-worker-ci-wisp-c9kf	pr-olm	do-work-item
+	2026-12-04T21:01:13Z	gc__implementation-worker-ci-wisp-m4ka	pr-6g9	do-work-item
+	2026-12-04T21:18:52Z	gc__implementation-worker-ci-wisp-2idi	pr-c6h	do-work-item
+	2026-12-04T21:35:42Z	gc__implementation-worker-ci-wisp-2idi	pr-18o	do-work-item
+	2026-12-04T21:51:12Z	gc__implementation-worker-ci-wisp-61fw7	pr-21q	do-work-item
+	2026-12-04T22:19:38Z	gc__implementation-worker-ci-wisp-0ambo	pr-vx3	do-work-item
+	2026-12-04T22:51:21Z	gc__implementation-worker-ci-wisp-1n8hq	pr-v8z	do-work-item
+2026-12-04T19:34:07Z	2026-12-04T20:01:37Z	gc__implementation-worker-ci-wisp-c9kf	pr-gvr	Implement shared-drain item
+2026-12-04T20:08:35Z	2026-12-04T21:00:56Z	gc__implementation-worker-ci-wisp-m4ka	pr-0l7	Implement shared-drain item
+2026-12-04T21:03:35Z	2026-12-04T21:18:43Z	gc__implementation-worker-ci-wisp-2idi	pr-68i	Implement shared-drain item
+2026-12-04T21:19:30Z	2026-12-04T21:35:34Z	gc__implementation-worker-ci-wisp-2idi	pr-sbn	Implement shared-drain item
+2026-12-04T21:36:48Z	2026-12-04T21:51:02Z	gc__implementation-worker-ci-wisp-61fw7	pr-nzq	Implement shared-drain item
+2026-12-04T21:53:46Z	2026-12-04T21:58:51Z	gc__implementation-worker-ci-wisp-tvcoz	pr-5o3	Implement shared-drain item
+2026-12-04T21:59:56Z	2026-12-04T22:00:47Z	gc__implementation-worker-ci-wisp-tvcoz	pr-2bg	Implement shared-drain item
+2026-12-04T22:02:25Z	2026-12-04T22:19:09Z	gc__implementation-worker-ci-wisp-0ambo	pr-bb1	Implement shared-drain item
+2026-12-04T22:24:20Z	2026-12-04T22:51:14Z	gc__implementation-worker-ci-wisp-1n8hq	pr-l0h	Implement shared-drain item
+2026-12-04T23:12:44Z	2026-12-04T23:25:51Z	gc__implementation-worker-ci-wisp-8pyaj	pr-et0	Apply starter review findings
+2026-12-04T23:41:12Z	2026-12-04T23:46:56Z	gc__implementation-worker-ci-wisp-lxhvb	pr-phz	Apply starter review findings
+2026-12-04T23:59:47Z	2026-12-05T00:06:23Z	gc__implementation-worker-ci-wisp-odgrw	pr-bln	Apply starter review findings
+2026-12-05T00:36:02Z	2026-12-05T00:44:26Z	gc__implementation-worker-ci-wisp-vh8ok	pr-q12	Apply starter review findings
+2026-12-05T01:13:23Z	2026-12-05T01:26:43Z	gc__implementation-worker-ci-wisp-sqtj3	pr-gi6	Apply starter review findings
+distinct implementation-worker session names: ['gc__implementation-worker-ci-wisp-0ambo', 'gc__implementation-worker-ci-wisp-1n8hq', 'gc__implementation-worker-ci-wisp-2idi', 'gc__implementation-worker-ci-wisp-61fw7', 'gc__implementation-worker-ci-wisp-8pyaj', 'gc__implementation-worker-ci-wisp-c9kf', 'gc__implementation-worker-ci-wisp-lxhvb', 'gc__implementation-worker-ci-wisp-m4ka', 'gc__implementation-worker-ci-wisp-odgrw', 'gc__implementation-worker-ci-wisp-sqtj3', 'gc__implementation-worker-ci-wisp-tvcoz', 'gc__implementation-worker-ci-wisp-vh8ok']
+# exit: 0

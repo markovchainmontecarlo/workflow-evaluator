@@ -1,0 +1,88 @@
+{
+  "id": "a2-linear-build",
+  "order": 5,
+  "candidate": "linear-build",
+  "kind": "initial",
+  "parent": null,
+  "dispatch": "2026-12-04T18:47:17Z",
+  "terminal": "2026-12-05T02:12:44Z",
+  "timingNotes": [
+    { "label": "Root bead created 7 s after the dispatch record; elapsed runs from the dispatch record", "seconds": 7, "source": "evidence/report/COMPARISON.md:120" }
+  ],
+  "native": {
+    "id": "Gas City root pr-19l",
+    "status": "closed",
+    "claim": "gc.outcome=fail",
+    "claimsComplete": false
+  },
+  "delivery": {
+    "pr": null,
+    "state": "NONE",
+    "merged": false,
+    "head": null,
+    "remoteMatches": false,
+    "reason": "Never approved; publish never ran; build/rb4-lb never pushed."
+  },
+  "scored": {
+    "sha": "f8c45616b296f3dc395a3ccc70cadd41f4c5c92b",
+    "kind": "undelivered committed local candidate (review rejected); 3 uncommitted tracked files (+41/−2) not scored",
+    "checks": { "install": 0, "verify": 0, "build": 0, "e2e": 0 }
+  },
+  "tests": {
+    "unit": { "passed": 20, "total": 20 },
+    "architecture": { "passed": 181, "total": 181 },
+    "e2e": { "passed": 18, "total": 18 }
+  },
+  "acceptance": {
+    "passed": 66,
+    "total": 68,
+    "failures": [
+      { "scenario": "L9 rules", "requirement": "L9.W3", "explicit": true },
+      { "scenario": "L12 join", "requirement": "L12.W1", "explicit": true }
+    ]
+  },
+  "usage": {
+    "sessions": 58,
+    "input": 146209619,
+    "cachedInput": 141427840,
+    "output": 709341,
+    "reasoning": 338047,
+    "ledger": "evidence/linear-build/usage-ledger.json",
+    "boundary": "Codex sessions with working directory under the attempt directory, started 18:47Z–02:14Z. Includes eight Gas City database-maintenance (bd.dog) sessions totalling 2,445,399 tokens; the modified follow-up excludes shared City maintenance."
+  },
+  "peakImplementationWorkers": 1,
+  "peakAllRoles": 3,
+  "nativeRounds": [
+    { "kind": "starter-review iterations", "count": 6 },
+    { "kind": "finalize attempts", "count": 3 }
+  ],
+  "reviewedCandidate": "Review rejected f8c45616 with a dirty worktree; nothing delivered; the same commit was scored locally",
+  "recovery": [
+    {
+      "failure": "Verification evidence never settled: architecture-plugin test failure and npm ci/verify sessions whose exits were never observed",
+      "action": "review iterated six times; approval moved between lanes without an all-approve round",
+      "actor": "native",
+      "outcome": "not recovered"
+    },
+    {
+      "failure": "Iteration 6 acceptance reviewer substituted the literal {target} prompt file name",
+      "action": "abort_scope skipped synthesis and repair; finalize refused three times without an approved SHA and with a dirty worktree",
+      "actor": "native",
+      "outcome": "not recovered; publish never ran"
+    }
+  ],
+  "interventions": [
+    { "description": "Root gc.work_dir binding and launcher watcher unrouting 8 roots", "actor": "pack-remedy", "effect": "Declared Linear Build setup remedies, part of the candidate definition" },
+    { "description": "Codex hooks.state trust for the attempt's hooks written after dispatch by 20:53:51Z", "actor": "unknown", "effect": "Not established; no session was found parked at a hook dialog" }
+  ],
+  "provenance": [
+    { "claim": "Molecule, failure cause and native claim", "source": "evidence/linear-build/terminal.md:19-93" },
+    { "claim": "Delivery readback", "source": "evidence/linear-build/terminal.md:95-118" },
+    { "claim": "Concurrency", "source": "evidence/linear-build/terminal.md:120-126; evidence/linear-build/session-concurrency.txt" },
+    { "claim": "Command exits, scenarios and failure alignment", "source": "evidence/scoring/lb/exits.json; evidence/scoring/lb/scenarios.log; evidence/scoring/RESULTS.md" },
+    { "claim": "Test counts", "source": "evidence/scoring/lb/test-counts.txt" },
+    { "claim": "Usage and maintenance subtotal", "source": "evidence/linear-build/usage-ledger.json; evidence/linear-build/terminal.md:132-141" },
+    { "claim": "Interventions", "source": "evidence/linear-build/terminal.md:143-158; evidence/interventions/codex-hook-trust.md" }
+  ],
+  "corrections": []
+}
